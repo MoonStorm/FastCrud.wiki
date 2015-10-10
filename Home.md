@@ -1,7 +1,8 @@
 #### Cheat sheet
 
     - using Dapper.FastCrud
-    - OrmConfiguration.DefaultDialect = SqlDialect.MsSql | MySql | SqLite | PostgreSql
+    - OrmConfiguration.DefaultDialect=  
+              SqlDialect.MsSql | MySql | SqLite | PostgreSql
     - dbConnection.Insert(newEntity);
     - dbConnection.Get()
     - dbConnection.Get(new Entity() {Id = 10});
