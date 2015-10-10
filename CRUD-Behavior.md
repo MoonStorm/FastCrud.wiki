@@ -1,4 +1,3 @@
-#### CRUD behavior
 To understand the logic behind the CRUD operations, let's have a look at an entity ``Employee``, produced by the T4 template. The same rules apply for code first entities with mappings set at runtime.
 ```
     /// <summary>
