@@ -1,3 +1,19 @@
-Welcome to the Dapper.FastCRUD wiki!
+#### Cheat sheet
+
+    - using Dapper.FastCrud
+    - OrmConfiguration.DefaultDialect = SqlDialect.MsSql | MySql | SqLite | PostgreSql
+    - dbConnection.Insert(newEntity);
+    - dbConnection.Get()
+    - dbConnection.Get(new Entity() {Id = 10});
+    - dbConnection.Update(updatedEntity);
+    - dbConnection.Delete(entity)
+    - dbConnection.Count()
+    - dbConnection.Find<Entity>(
+        whereClause:$"{nameof(Entity.FirstName)}=@FirstNameParam",
+        orderClause:$"{nameof(Entity.LastName)} DESC",
+        skipRowsCount:10,
+        limitRowsCount:20,
+        queryParameters: new {FirstNameParam: "John"});
+
 
 [[Entity Registration|Entity Registration]]
