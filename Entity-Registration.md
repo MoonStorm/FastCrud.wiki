@@ -1,4 +1,4 @@
-You have several options for registering your entities with the library, setting the table name and mapping properties to database columns.
+You have several options for registering your entities with the library, setting the table name and describing the properties mapped to db columns.
 
 #### Automatic generation via a T4 template
 Entity generation can be easily performed by installing the NuGet package ``Dapper.FastCrud.ModelGenerator`` and by creating  your own (``*Config.tt``) files that use the generic template provided in this package. Use the sample config template for inspiration. Do not modify the ``GenericModelGenerator.tt`` as that will prevent future upgrades via NuGet. For this approach, you'll need a LocalDb or an MsSql server that contains the schema. 
