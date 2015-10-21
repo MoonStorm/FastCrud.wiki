@@ -18,7 +18,7 @@ You don't have to use the T4 template or the attributes to describe your entity.
         .SetTableName("Buildings")
         .SetProperty(building => buildingRenovationDate)
         .SetProperty(building => building.BuildingId,
-             prop => prop.SetPrimaryKey().SetDatabaseGenerated().ExcludeFromInserts().ExcludeFromUpdates())
+             prop => prop.SetPrimaryKey().SetDatabaseGenerated())
         .SetProperty(building => building.Name);
 
 ```
@@ -29,7 +29,7 @@ GetDefaultEntityMapping<TEntity>()
     OrmConfiguration.GetDefaultEntityMapping<Building>()
         .SetTableName("Buildings")
         .SetProperty(building => building.BuildingId,
-             prop => prop.SetPrimaryKey().SetDatabaseGenerated().ExcludeFromInserts().ExcludeFromUpdates())
+             prop => prop.SetPrimaryKey().SetDatabaseGenerated())
 
 ```
 
