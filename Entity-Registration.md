@@ -32,4 +32,5 @@ GetDefaultEntityMapping<TEntity>()
              prop => prop.SetPrimaryKey().SetDatabaseGenerated())
 
 ```
+The default auto-mapping already contains the registrations for the simple typed properties.
 
