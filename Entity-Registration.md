@@ -42,7 +42,7 @@ Another option is to use attributes.
 	}
 
 ```
-- The ``Table`` attribute specifies the table used to produce the entity.  
+- The ``Table`` attribute specifies the mapping to the db table.
 - The ``Key`` attribute is used to mark the properties that represent the primary key, and in this particular case, we're dealing with a composite key.
 ``Update``, ``Get``, ``Delete`` will always use the properties decorated with a ``Key`` attribute to identify the entity the operation is targeting.
 - The ``DatabaseGenerated`` attribute is used for marking properties that are bound to identity columns or have a default value. 
