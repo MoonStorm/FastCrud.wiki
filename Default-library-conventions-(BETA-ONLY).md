@@ -1,7 +1,9 @@
 ``OrmConfiguration.Conventions`` contains the default convention rules used by the library. You can set this property with an instance of your own conventions. Your class must derive from ``OrmConventions``, where you can override a set of default rules.
 
 ### Table names
-In the absence of a ``Table`` attribute, the library will use the plural name of your entity for the database table. This is done through a set of regular expressions. You can extend this set by calling ``AddEntityToTableNameConversionRule`` method, ``ClearEntityToTableNameConversionRules``, or by overriding the ``GetTableName`` method.
+In the absence of a ``Table`` attribute, the library will use the plural name of your entity for the database table. This is done through a small set of regular expressions for the English language. You can extend this set by calling ``AddEntityToTableNameConversionRule`` method, ``ClearEntityToTableNameConversionRules``, or by overriding the ``GetTableName`` method.
+
+You can also use a library such as [Humanizer](https://www.nuget.org/packages/Humanizer/) for providing the plural form of your entity names that would match your db tables.
 
 ### Property discovery
 By default, the library will look for all the read-write properties of your entity having a simple type. You can extend this set by overriding ``IsSimpleSqlType``. Another alternative would be to change the way db bound properties are being discovered by overriding ``GetEntityProperties``.
