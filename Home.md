@@ -20,5 +20,5 @@
 - [[Entity Registration|Entity Registration]]
 - [[Installation|Installation]]
 - [[Multiple Mappings|Multiple Mappings]]
-- [[SQL Builder|SQL Builder]]
+- [[SQL statements and clauses|SQL statements and clauses]]
 - [[JOINs|JOINs]]
