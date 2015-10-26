@@ -37,7 +37,7 @@ Another option is to use attributes.
 		public Guid KeyPass { get; set; }
 		public string LastName { get; set; }
 		public string FirstName { get; set; }
-                [Column("Date")]
+		[Column("Date")]
 		public DateTime BirthDate { get; set; }
 		public int? WorkstationId { get; set; }
 	}
