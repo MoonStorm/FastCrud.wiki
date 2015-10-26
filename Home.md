@@ -17,9 +17,9 @@
         queryParameters: new {FirstNameParam: "John"});
 
 
-- [[Entity Registration|Entity Registration]]
+- [[Entity registration|Entity registration]]
 - [[Installation|Installation]]
-- [[Multiple Mappings|Multiple Mappings]]
+- [[Multiple mappings|Multiple mappings]]
 - [[SQL statements and clauses|SQL statements and clauses]]
 - [[Default library conventions (BETA ONLY)|Default library conventions (BETA ONLY)]]
 - [[JOINs|JOINs]]
