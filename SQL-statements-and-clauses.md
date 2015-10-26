@@ -37,7 +37,7 @@ dbConnection.Find<Person>(
   $@"{nameof(Person.BuildingId):C} IN 
      (SELECT {Sql.Column<Building>(nameof(Building.Id))} FROM {Sql.Table<Building>()})");
 ```
-In the example above, we've combined the SQL format specifiers with static methods attached to ``Sql``, which  is exposing a subset of the full SQL builder. Nothing is stopping you from using ``Sql`` exclusively, even for the table name or columns names of the main entity, but it's much easier to use the format specifier as much as possible.
+In the example above, we've combined the SQL format specifiers with calls to static methods attached to ``Sql``, which  is exposing a subset of the full SQL builder. Nothing is stopping you from using ``Sql`` exclusively, even for the table name or columns names of the main entity, but it's much easier to use the format specifier as much as possible.
 
 ## Full Sql builder
 
