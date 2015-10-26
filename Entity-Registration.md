@@ -75,5 +75,5 @@ GetDefaultEntityMapping<TEntity>()
 ```
 The default auto-mapping already contains the registrations for the simple typed properties. 
 
-The library will also register by default an ``Id`` property mapped to a database generated key field in the database (BETA ONLY). Check the ``conventions`` section of the documentation for more information on this subject.
+Keep in mind that in many cases you won't even need to register the entity at all. Check the ``conventions`` section of the wiki for more information on this subject.
 
