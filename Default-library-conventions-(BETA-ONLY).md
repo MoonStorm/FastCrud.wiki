@@ -4,10 +4,10 @@
 In the absence of a ``Table`` attribute, the library will use the plural name of your entity for the database table. This is done through a set of regular expressions. You can extend this set by calling ``AddEntityToTableNameConversionRule`` method, ``ClearEntityToTableNameConversionRules``, or by overriding the ``GetTableName`` method.
 
 ### Property discovery
-By default, the library will look for all the read-write properties of your entity having a simple type. You can extend this set by overriding ``IsSimpleSqlType`. Another alternative would be to change the way db bound properties are being discovered by overriding ``GetEntityProperties``.
+By default, the library will look for all the read-write properties of your entity having a simple type. You can extend this set by overriding ``IsSimpleSqlType``. Another alternative would be to change the way db bound properties are being discovered by overriding ``GetEntityProperties``.
 
 ### Property mappings
-The ``ComponentModel`` exposes a good set of attributes, which are being used by the library to set up the property mappings. If no ORM specific attributes were found on the entity or on any of the properties, a property named ``Id``, if found, will be set as a database generated, primary key. 
+The ``System.ComponentModel``namespace exposes a good set of attributes, which are being used by the library to set up the property mappings. If no ORM specific attributes were found on the entity or on any of the properties, a property named ``Id``, if found, will be set as a database generated, primary key. 
 
 Change the way properties are being set up by overriding ``ConfigureEntityPropertyMapping``. The method receives a property mapping as an argument, which exposes various methods for setting up the property (e.g. ``SetPrimaryKey``, ``SetDatabaseGenerated``, etc).
 
