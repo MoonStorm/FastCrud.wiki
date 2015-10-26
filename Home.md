@@ -10,8 +10,8 @@
     - dbConnection.Delete(entity)
     - dbConnection.Count()
     - dbConnection.Find<Entity>(
-        whereClause:$"{nameof(Entity.FirstName)}=@FirstNameParam",
-        orderClause:$"{nameof(Entity.LastName)} DESC",
+        whereClause:$"{nameof(Entity.FirstName):C}=@FirstNameParam",
+        orderClause:$"{nameof(Entity.LastName):C} DESC",
         skipRowsCount:10,
         limitRowsCount:20,
         queryParameters: new {FirstNameParam: "John"});
