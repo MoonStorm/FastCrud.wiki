@@ -37,12 +37,14 @@ Another option is to use attributes.
 		public Guid KeyPass { get; set; }
 		public string LastName { get; set; }
 		public string FirstName { get; set; }
+                [Column("Date")]
 		public DateTime BirthDate { get; set; }
 		public int? WorkstationId { get; set; }
 	}
 
 ```
 - The ``Table`` attribute specifies the mapping to the db table.
+- The ``Column`` attribute maps a property to a different db column name.
 - The ``Key`` attribute is used to mark the properties that represent the primary key, and in this particular case, we're dealing with a composite key.
 ``Update``, ``Get``, ``Delete`` will always use the properties decorated with a ``Key`` attribute to identify the entity the operation is targeting.
 - The ``DatabaseGenerated`` attribute is used for marking properties that are bound to identity columns or have a default value. 
@@ -71,5 +73,7 @@ GetDefaultEntityMapping<TEntity>()
              prop => prop.SetPrimaryKey().SetDatabaseGenerated())
 
 ```
-The default auto-mapping already contains the registrations for the simple typed properties.
+The default auto-mapping already contains the registrations for the simple typed properties. 
+
+The library will also register by default an ``Id`` property mapped to a database generated key field in the database (BETA ONLY). Check the ``conventions`` section of the documentation for more information on this subject.
 
