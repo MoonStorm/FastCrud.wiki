@@ -75,5 +75,5 @@ GetDefaultEntityMapping<TEntity>()
 ```
 The default auto-mapping already contains the registrations for the simple typed properties. 
 
-Keep in mind that in many cases you won't even need to register the entity at all. Check the ``conventions`` section of the wiki for more information on this subject.
+Keep in mind that in many cases you won't even need to set up your entities at all. Check the ``conventions`` section of the wiki for more information on this subject.
 
