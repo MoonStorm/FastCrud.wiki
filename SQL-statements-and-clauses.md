@@ -23,7 +23,7 @@ The formatter can be used on its own as well:
 var rawSqlQuery = OrmConfiguration.GetSqlBuilder<Person>().Format(
         $@" SELECT {nameof(Person.FirstName):C}
             FROM {nameof(Person):T}
-            WHERE {nameof(Person.LastName)} = 'Smith'");
+            WHERE {nameof(Person.LastName):C} = 'Smith'");
 ```
 
 There is no need to use delimiters and you can stop worrying about mismatched table or column names. 
