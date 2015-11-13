@@ -36,4 +36,4 @@ You can also create a mapping that uses a different dialect, useful for migratin
     	.Clone() // clone it if you don't want to modify the default
     	.SetDialect(SqlDialect.SqLite);
 ```
-You can then pass this mapping to the insert method.
+You can then pass this mapping to any of the CRUD methods.
