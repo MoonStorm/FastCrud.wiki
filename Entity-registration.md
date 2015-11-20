@@ -51,6 +51,23 @@ Another option is to use attributes.
 An ``Insert`` operation will always exclude properties decorated with a ``DatabaseGenerated`` attribute, but will update the entity with the database generated values on return.
 In case you have primary keys that are not database generated, it's your responsibility to set them up prior to calling ``Insert``.
 
+#### Attributes defined on an external metadata class (BETA ONLY)
+You can provide additional attributes for your entities in separate metadata classes. 
+
+In the following example, attributes are added in a private class which lives inside a partial class, leaving intact the original class generated for example through a T4 template. Notice the ``MetadataType`` attribute.
+
+```
+    [MetadataType(typeof(EmployeeMetadata))]
+    public partial class Employee
+    {
+        private class EmployeeMetadata
+        {
+            [Column("Id")]
+            public object UserId { get; } // just a marker, the type is not important
+        }
+    }
+
+```
 
 #### Runtime registration
 You can also register the entities at runtime. 
@@ -76,4 +93,3 @@ GetDefaultEntityMapping<TEntity>()
 The default auto-mapping already contains the registrations for the simple typed properties. 
 
 Keep in mind that in many cases you won't even need to set up your entities at all. Check the ``conventions`` section of the wiki for more information on this subject.
-
