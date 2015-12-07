@@ -1,20 +1,25 @@
-#### Cheat sheet
+#### Cheat sheet (BETA)
+* using Dapper.FastCrud
+* **Insert**: dbConnection.Insert(newEntity);
+* **Select by primary keys**: dbConnection.Get(new Asset {Id = 10});
+* **Select all**: dbConnection.Find();
+* **Update by primary keys**: dbConnection.Update(updatedEntity);
+* **Delete by primary keys**: dbConnection.Delete(new Asset {Id = 10});
+* **Count all**: dbConnection.Count();
+* **Count filtered records**:
+    dbConnection.Count(statement => statement  
+                .Where(@"{nameof(Asset.Name):C}=@AssetNameParam")  
+                .WithParameters(new {AssetNameParam=assetName}));
+* **Find**: 
+    dbConnection.Find<Entity>(statement => statement  
+                .Where($"{nameof(Entity.FirstName):C}=@FirstNameParam")  
+                .OrderBy($"{nameof(Entity.LastName):C} DESC")  
+                .Skip(10)  
+                .Top(20)  
+                .WithParameter(new {FirstNameParam: "John"});
 
-    - using Dapper.FastCrud
-    - OrmConfiguration.DefaultDialect=  
-              SqlDialect.MsSql | MySql | SqLite | PostgreSql
-    - dbConnection.Insert(newEntity);
-    - dbConnection.Get()
-    - dbConnection.Get(new Entity() {Id = 10});
-    - dbConnection.Update(updatedEntity);
-    - dbConnection.Delete(entity)
-    - dbConnection.Count()
-    - dbConnection.Find<Entity>(
-        whereClause:$"{nameof(Entity.FirstName):C}=@FirstNameParam",
-        orderClause:$"{nameof(Entity.LastName):C} DESC",
-        skipRowsCount:10,
-        limitRowsCount:20,
-        queryParameters: new {FirstNameParam: "John"});
+
+***
 
 
 - [[Entity registration|Entity registration]]
