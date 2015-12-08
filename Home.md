@@ -1,3 +1,5 @@
+#### Usage
+
 * using Dapper.FastCrud
 * **Insert**:   
     dbConnection.Insert(newEntity);
