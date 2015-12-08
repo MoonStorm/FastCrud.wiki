@@ -28,7 +28,7 @@ var rawSqlQuery = OrmConfiguration.GetSqlBuilder<Person>().Format(
 
 There is no need to use delimiters and you can stop worrying about mismatched table or column names. 
 
-## Referencing other entities (BETA ONLY)
+## Referencing other entities
 
 When you need to reference other entities in the context of your main entity, things are becoming slightly more complex.
 
