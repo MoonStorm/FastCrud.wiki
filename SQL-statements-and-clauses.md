@@ -1,6 +1,6 @@
 The library exposes various methods for constructing raw SQL statements and clauses by using your database mapped entities.
 
-## The embedded SQL formatter in the context of a single entity (BETA ONLY)
+## The embedded SQL formatter in the context of a single entity
 
 In the context of a single entity, the following formatter specifiers can be used:
 - T: the delimited table name mapped to the current entity
