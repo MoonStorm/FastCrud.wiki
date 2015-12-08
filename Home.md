@@ -42,5 +42,5 @@
 - [[Installation|Installation]]
 - [[Multiple mappings|Multiple mappings]]
 - [[SQL statements and clauses|SQL statements and clauses]]
-- [[Default library conventions (BETA ONLY)|Default library conventions (BETA ONLY)]]
+- [[Default library conventions|Default library conventions]]
 - [[JOINs|JOINs]]
