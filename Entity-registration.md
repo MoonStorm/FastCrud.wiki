@@ -51,7 +51,7 @@ Another option is to use attributes.
 An ``Insert`` operation will always exclude properties decorated with a ``DatabaseGenerated`` attribute, but will update the entity with the database generated values on return.
 In case you have primary keys that are not database generated, it's your responsibility to set them up prior to calling ``Insert``.
 
-#### Attributes defined on an external metadata class (BETA ONLY)
+#### Attributes defined on an external metadata class
 You can provide additional attributes for your entities in separate metadata classes. 
 
 In the following example, attributes are added in a private class which lives inside a partial class, leaving intact the original class generated for example through a T4 template. Notice the ``MetadataType`` attribute.
