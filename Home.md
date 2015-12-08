@@ -1,4 +1,4 @@
-#### Cheat sheet (BETA)
+#### Cheat sheet
 * using Dapper.FastCrud
 * **Insert**:   
     dbConnection.Insert(newEntity);
