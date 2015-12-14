@@ -13,7 +13,7 @@
                 .OrderBy($"{nameof(Entity.LastName):C} DESC")  
                 .Skip(10)  
                 .Top(20)  
-                .WithParameter(new {FirstNameParam: "John"});
+                .WithParameters(new {FirstNameParam: "John"});
 * **Update by primary key**:   
     dbConnection.Update(updatedEntity);
 * **Update all**:   
