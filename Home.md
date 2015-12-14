@@ -19,13 +19,15 @@
 * **Update all**:   
     dbConnection.BulkUpdate(new Asset {Name = "Unknown"});
 * **Update record set**:   
-    dbConnection.BulkUpdate(new Asset {IsLost = true}, statement => statement.Where(@"{nameof(Asset.Name)='Unknown'}"));
+    dbConnection.BulkUpdate(new Asset {IsLost = true}, statement => statement  
+      .Where(@"{nameof(Asset.Name)='Unknown'}"));
 * **Delete by primary key**:   
     dbConnection.Delete(new Asset {Id = 10});
 * **Delete all**:   
     dbConnection.BulkDelete<Asset>();
 * **Delete record set**:   
-    dbConnection.BulkDelete<Asset>(statement => statement.Where($"{nameof(Asset.IsLost)=1}"));
+    dbConnection.BulkDelete<Asset>(statement => statement  
+      .Where($"{nameof(Asset.IsLost)=1}"));
 * **Count all**:   
     dbConnection.Count();
 * **Count record set**:
