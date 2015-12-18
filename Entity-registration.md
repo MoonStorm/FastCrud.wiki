@@ -72,8 +72,17 @@ If you wish to use other attributes, you can always override the [[default libra
 #### Attributes defined on an external metadata class
 You can provide additional attributes for your entities in separate metadata classes. 
 
-In the following example, attributes are added in a private class which lives inside a partial class, leaving intact the original class generated for example through a T4 template. Notice the ``MetadataType`` attribute.
+In the following example, attributes are added in a private class which lives inside a partial class, leaving intact the original class. Notice the ``MetadataType`` attribute.
 
+Employee.cs
+```
+    public partial class Employee
+    {
+         public int UserId { get; set; }
+    }
+```
+
+EmployeeMetadata.cs
 ```
     [MetadataType(typeof(EmployeeMetadata))]
     public partial class Employee
