@@ -2,23 +2,39 @@ You have several options for registering your entities with the library, setting
 
 #### Automatic generation via a T4 template
 Entity generation can be easily performed by installing the NuGet package ``Dapper.FastCrud.ModelGenerator`` and by creating  your own (``*Config.tt``) files that use the generic template provided in this package. Use the sample config template for inspiration. Do not modify the ``GenericModelGenerator.tt`` as that will prevent future upgrades via NuGet. For this approach, you'll need a LocalDb or an MsSql server that contains the schema. 
-By default the script looks into the ``app.config`` file for a connection string, but I would strongly advise creating a separate ``.config`` file and adjusting your ``*Config.tt`` accordingly.
-```
-<?xml version="1.0" encoding="utf-8"?>
-<configuration>
-  <connectionStrings>
-    <add name="EntityGeneration" providerName="System.Data.SqlClient" connectionString="Data Source=(LocalDb)\v11.0;AttachDbFilename=|DataDirectory|\TestDatabase.mdf;Initial Catalog=TestDatabase;Integrated Security=True" />
-  </connectionStrings>
-</configuration>
-```
-The ``app.config`` used by the T4 template can exist in a class library project which is used to hold only the db layer entities.
+By default the script looks into the ``app.config`` file for a connection string, but I would strongly advise creating a separate ``.config`` file and adjusting your ``*Config.tt`` accordingly. 
 
-When this is all done, open up the ``*Config.tt`` file and save it. Alternatively right click on the file and click on ``Run Custom Tool``. Your entities will be generated and decorated with the proper attributes.
+For example, let's assume we want a class library project to hold our db entities.   
+
+- Create a new class library project
+- Install the ``Dapper.FastCrud.ModelGenerator`` package into your project. That will create a folder named ``Models``, containing a ``GenericModelGenerator.tt`` file and a ``SampleModelGeneratorConfig.tt`` file.
+- Make a copy of the ``SampleModelGeneratorConfig.tt`` config file. Rename it as you wish. Let's say we've named it ``MyModelGeneratorConfig.tt`` and we've placed it in the same location as the sample config file. Make sure that the  copied file has ``BuildAction`` set to ``None`` and ``CustomTool`` set to  ``TextTemplatingFileGenerator`` in the properties of that file.    
+- Remove the ``TextTemplatingFileGenerator`` value of the ``Custom Tool`` property for the ``SampleModelGeneratorConfig.tt`` file. That is just a sample and we don't want for it to be active.    
+- Add a new ``Application Configuration File`` inside the ``Models`` folder through the IDE's ``Add New Item``. Let's assume we named it ``MyModels.config``. Open it up and add a new connection string to its ``configuration`` section, same as you'd do in a regular ``app.config`` or ``web.config`` file.  
+```
+    <?xml version="1.0" encoding="utf-8"?>
+    <configuration>
+        <connectionStrings>
+          <add name="EntityGeneration"  
+               providerName="System.Data.SqlClient"   
+               connectionString="Data Source=LocalDb)\v11.0;AttachDbFilename=|DataDirectory|\TestDatabase.mdf;Initial Catalog=TestDatabase;Integrated Security=True" />
+        </connectionStrings>
+    </configuration>
+```
+- Adjust the parameters inside the ``MyModelGeneratorConfig.tt`` file:
+```
+...
+    ConnectionStringName = "EntityGeneration"; // if only one conn string is present in the .config file, this can also be blank
+    ConfigPath = @"MyModels.config"; // relative path
+...
+```
+- Save the ``MyModelGeneratorConfig.tt`` file. This action will trigger the generation of the entities. A new file ``MyModelGeneratorConfig.cs`` will be automatically created and linked to the ``.tt`` file. Errors are also reported here. Another way to trigger the same action would be by right clicking on the file and selecting ``Run Custom Tool``. 
+- You should never modify manually the cs file generated. In case you've made changes to the database design, just re-run the entity generation and then use a refactoring tool of you choice to fix the rest of your code. If ``FastCrud`` was used correctly throughout, you'll encounter compilation errors rather than running into nasty issues at runtime.
 
 Keep in mind that you can have multiple class libraries or even different namespaces inside the same library holding your entities, each with their own ``Config.tt`` file, thus helping you split the database layer based on functionality or on the contrary, can bring under the same roof entities mapped to tables living in different  databases.
 
 #### Registration via attributes
-Another option is to use attributes.
+Another option is to manually apply attributes on your existing database entity classes. Below is an example of the ones used by the T4 model generator.
 
 ```
     /// <summary>
