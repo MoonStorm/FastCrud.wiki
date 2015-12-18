@@ -1,6 +1,7 @@
 #### Usage
 
 * using Dapper.FastCrud
+* OrmConfiguration.DefaultDialect = SqlDialect.MsSql|MySql|SqLite|PostgreSql
 * **Insert**:   
     dbConnection.Insert(newEntity);
 * **Select by primary key**:   
