@@ -72,7 +72,7 @@ If you wish to use other attributes, you can always override the [[default libra
 #### Attributes defined on an external metadata class
 You can provide additional attributes for your entities in separate metadata classes. 
 
-In the following example, attributes are added in a private class which lives inside a partial class, leaving intact the original class. Notice the ``MetadataType`` attribute.
+In the following example, attributes are added in a private class which lives inside a partial class, leaving intact the original one. Notice the ``MetadataType`` attribute.
 
 Employee.cs
 ```
