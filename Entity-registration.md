@@ -51,6 +51,8 @@ Another option is to use attributes.
 An ``Insert`` operation will always exclude properties decorated with a ``DatabaseGenerated`` attribute, but will update the entity with the database generated values on return.
 In case you have primary keys that are not database generated, it's your responsibility to set them up prior to calling ``Insert``.
 
+If you wish to use other attributes, you can always override the [[default library conventions|Default library conventions]] used by the library. 
+
 #### Attributes defined on an external metadata class
 You can provide additional attributes for your entities in separate metadata classes. 
 
@@ -90,6 +92,6 @@ GetDefaultEntityMapping<TEntity>()
              prop => prop.SetPrimaryKey().SetDatabaseGenerated())
 
 ```
-The default auto-mapping already contains the registrations for the simple typed properties. 
+The default auto-mapping already contains the registrations for the simple typed properties. In many cases you won't even need to set up your entities at all. 
 
-Keep in mind that in many cases you won't even need to set up your entities at all. Check the ``conventions`` section of the wiki for more information on this subject.
+If at any point you're not happy with the way the library deals with the registration of your entities, you can override the [[default library conventions|Default library conventions]].
