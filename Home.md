@@ -3,7 +3,8 @@
 * using Dapper.FastCrud
 * OrmConfiguration.DefaultDialect = SqlDialect.MsSql|MySql|SqLite|PostgreSql
 * **Insert**:   
-    dbConnection.Insert(newEntity); // newEntity will be set up with the db generated values on return
+    // newEntity will be set up with the db generated values on return
+    dbConnection.Insert(newEntity);   
 * **Select by primary key**:   
     dbConnection.Get(new Asset {Id = 10});
 * **Select all**:   
