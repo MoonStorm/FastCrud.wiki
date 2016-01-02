@@ -5,7 +5,7 @@
 * **Insert**:       
     dbConnection.Insert(newEntity);  
     ``newEntity`` will have its properties partially updated with the db generated values on return  
-* **Select by primary key**:   
+* **Select by primary key(s)**:   
     dbConnection.Get(new Asset {Id = 10});
 * **Select all**:   
     dbConnection.Find();
@@ -16,7 +16,7 @@
                 .Skip(10)  
                 .Top(20)  
                 .WithParameters(new {FirstNameParam: "John"});
-* **Update by primary key**:   
+* **Update by primary key(s)**:   
     dbConnection.Update(updatedEntity);   
     ``updatedEntity`` will have its properties partially updated with the db generated values on return  
 * **Update all**:   
@@ -24,7 +24,7 @@
 * **Update record set**:   
     dbConnection.BulkUpdate(new Asset {IsLost = true}, statement => statement  
       .Where(@"{nameof(Asset.Name)='Unknown'}"));
-* **Delete by primary key**:   
+* **Delete by primary key(s)**:   
     dbConnection.Delete(new Asset {Id = 10});
 * **Delete all**:   
     dbConnection.BulkDelete<Asset>();
