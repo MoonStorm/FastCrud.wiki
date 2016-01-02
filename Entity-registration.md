@@ -82,7 +82,7 @@ The breaking change was introduced in order to align the logic behind the ``Data
 
 Originally, default database assigned values were handled by ``DatabaseGeneratedOption.Computed``. Since this option is now being used by computed columns, a new custom attribute ``Dapper.FastCrud.DatabaseGeneratedDefaultValue`` had to be introduced in order to mark the properties that receive a default value from the database on INSERT. A flag can now be set in the 2.3.x T4 template to enable the decoration of properties with this new attribute.  
 
-|                                                     | INSERT  | Post-INSERT | UPDATE  | Post-Update  |
+|                                                     | INSERT  | Post-INSERT | UPDATE  | Post-UPDATE  |
 |-----------------------------------------------------|---------|-------------|---------|--------------|
 | regular mapped property                             | used    | ignored     | used    | ignored      |
 | DatabaseGenerated (DatabaseGeneratedOption.Identity)| ignored | updated     | ignored | ignored      |
