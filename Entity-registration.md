@@ -82,14 +82,14 @@ The breaking change was introduced in order to align the logic behind the ``Data
 
 Originally, default database assigned values were handled by ``DatabaseGeneratedOption.Computed``. Since this option is now being used by computed columns, a new proprietary attribute ``Dapper.FastCrud.DatabaseGeneratedDefaultValue`` had to be introduced in order to mark properties that receive a default value from the database on INSERT. A flag can now be set in the 2.3.0 T4 template to enable the decoration of properties with this new attribute.  
 
-It is recommended to ignore the non-identity type default values coming from the database, and have these values set directly on the entities prior to their insertion.
-
 |                                                     | INSERT  | Post-INSERT | UPDATE  | Post-Update  |
 |-----------------------------------------------------|---------|-------------|---------|--------------|
 | regular mapped property                             | used    | ignored     | used    | ignored      |
 | DatabaseGenerated (DatabaseGeneratedOption.Identity)| ignored | updated     | ignored | ignored      |
 | :heavy_exclamation_mark: DatabaseGenerated (DatabaseGeneratedOption.Computed)| ignored | updated     | ignored | updated      |
 | :heavy_exclamation_mark: DatabaseGeneratedDefaultValue                       | ignored | updated     | used    | ignored      |
+
+It is our recommendation now that the non-identity type default values coming from the database should be ignored, and have these values set directly on the entities prior to their insertion. If you do wish though to still grab the default values from the database, update the T4 template with the new version, set ``IgnoreColumnDefaultValues`` to false in your  template configuration and re-generate your entities.
 
 If you wish to use other attributes, or change the default behavior, you can always override the [[default library conventions|Default library conventions]] used by the library. 
 
