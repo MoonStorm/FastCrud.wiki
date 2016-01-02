@@ -141,7 +141,7 @@ GetDefaultEntityMapping<TEntity>()
              prop => prop.SetPrimaryKey().SetDatabaseGenerated(DatabaseGeneratedOption.Identity))
 
 ```
-The default auto-mapping already contains the registrations for the simple typed properties. In many cases you won't even need to set up your entities at all. Don't forget that you can always override the [[default library conventions|Default library conventions]].
+The default auto-mapping already contains the registrations for the simple typed properties. In many cases you won't even need to set up your entities at all. Don't forget that you can also override the [[default library conventions|Default library conventions]].
 
 Here are a few examples for the most common scenarios.
 
