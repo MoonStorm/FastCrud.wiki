@@ -47,7 +47,7 @@ Another option is to manually apply attributes on your existing database entity 
 		[DatabaseGenerated(DatabaseGeneratedOption.Identity)]
 		public virtual int UserId { get; set; }
 		[Key]
-		[Dapper.FastCrud.DatabaseGeneratedDefaultValue]
+		[DatabaseGenerated(DatabaseGeneratedOption.Identity)]
 		public virtual Guid EmployeeId { get; set; }
 		[Dapper.FastCrud.DatabaseGeneratedDefaultValue]
 		public virtual Guid KeyPass { get; set; }
@@ -57,8 +57,6 @@ Another option is to manually apply attributes on your existing database entity 
 		public virtual long? WorkstationId { get; set; }
 		[DatabaseGenerated(DatabaseGeneratedOption.Computed)]
 		public virtual string FullName { get; set; }
-		[ForeignKey("WorkstationId")]
-		public virtual Workstation Workstation { get; set; }
 		[NotMappedAttribute]
 		public int IgnoreMe { get;set; }
 	}
