@@ -86,8 +86,8 @@ Originally, default database assigned values were handled by ``DatabaseGenerated
 |-----------------------------------------------------|---------|-------------|---------|--------------|
 | regular mapped property                             | used    | ignored     | used    | ignored      |
 | DatabaseGenerated (DatabaseGeneratedOption.Identity)| ignored | updated     | ignored | ignored      |
-| DatabaseGenerated (DatabaseGeneratedOption.Computed)| ignored | updated     | ignored | updated      |
-| DatabaseGeneratedDefaultValue                       | ignored | updated     | used    | ignored      |
+| :heavy_exclamation_mark: DatabaseGenerated (DatabaseGeneratedOption.Computed)| ignored | updated     | ignored | updated      |
+| :heavy_exclamation_mark: DatabaseGeneratedDefaultValue                       | ignored | updated     | used    | ignored      |
 
 If you wish to use other attributes, or change the default behavior, you can always override the [[default library conventions|Default library conventions]] used by the library. 
 
