@@ -34,7 +34,7 @@ For example, let's assume we want a class library project to hold our db entitie
 Keep in mind that you can have multiple class libraries or even different namespaces inside the same library holding your entities, each with their own ``Config.tt`` file, thus helping you split the database layer based on functionality or on the contrary, can bring under the same roof entities mapped to tables living in different  databases.
 
 #### Registration via attributes
-Another option is to manually apply attributes on your existing database entity classes. Below is an example of the ones used by the T4 model generator.
+Another option is to manually apply attributes on your existing database entity classes. 
 
 ```
     /// <summary>
