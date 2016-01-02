@@ -144,7 +144,7 @@ If at any point you're not happy with the way the library deals with the registr
 Here are a few examples for the most common scenarios.
 
 | Database Column       | Fluent Registration                                   |
-|--------------------- -|-------------------------------------------------------|
+|-----------------------|-------------------------------------------------------|
 | primary key           | SetPrimaryKey()                                       |
 | identity column       | SetDatabaseGenerated(DatabaseGeneratedOption.Identity)|
 | computed column       | SetDatabaseGenerated(DatabaseGeneratedOption.Computed)|
