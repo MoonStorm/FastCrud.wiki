@@ -59,8 +59,8 @@ Another option is to manually apply attributes on your existing database entity 
 		public virtual string FullName { get; set; }
 		[ForeignKey("WorkstationId")]
 		public virtual Workstation Workstation { get; set; }
-                [NotMappedAttribute]
-                public int IgnoreMe { get;set; }
+		[NotMappedAttribute]
+		public int IgnoreMe { get;set; }
 	}
 ```
 - The ``Table`` attribute specifies the mapping to the db table.
