@@ -71,21 +71,23 @@ Another option is to manually apply attributes on your existing database entity 
 
 A breaking change was introduced for database generated values in version 2.3.0. Here are the effects on the property values, pre and post 2.3.0.
 ###### Pre 2.3.0
-|                                                     | INSERT  | Post-INSERT | UPDATE  | Post-Update  |
-|-----------------------------------------------------|---------|-------------|---------|--------------|
-| regular mapped property                             | used    | ignored     | used    | ignored      |
+|                                                      | INSERT  | Post-INSERT | UPDATE  | Post-Update  |
+|------------------------------------------------------|---------|-------------|---------|--------------|
+| regular mapped property                              | used    | ignored     | used    | ignored      |
 | DatabaseGenerated (DatabaseGeneratedOption.Identity) | ignored | updated     | ignored | ignored      |
 | DatabaseGenerated (DatabaseGeneratedOption.Computed) | ignored | updated     | used    | ignored      |
 
 ###### Post 2.3.0
-In order to align the logic behind the ``DatabaseGenerated`` attribute with its [MSDN definition](https://msdn.microsoft.com/en-us/library/system.componentmodel.dataannotations.schema.databasegeneratedoption(v=vs.110).aspx), and to add support for computed columns, the logic behind the ``DatabaseGenerated`` attribute has changed.  A new proprietary attribute ``Dapper.FastCrud.DatabaseGeneratedDefaultValue`` was also introduced in order to mark properties that receive a default  value from the database on INSERT. A flag can be set in the T4 template to enable the decoration of properties with this attribute.
+In order to align the logic behind the ``DatabaseGenerated`` attribute with its [MSDN definition](https://msdn.microsoft.com/en-us/library/system.componentmodel.dataannotations.schema.databasegeneratedoption(v=vs.110).aspx), and to add support for computed columns, the logic behind the ``DatabaseGenerated`` attribute has changed.  
 
-|                                                    | INSERT  | Post-INSERT | UPDATE  | Post-Update  |
-|----------------------------------------------------|---------|-------------|---------|--------------|
-| regular mapped property                            | used    | ignored     | used    | ignored      |
+Originally, default database assigned values were handled by ``DatabaseGeneratedOption.Computed``. Since this option is now being used by computed columns, a new proprietary attribute ``Dapper.FastCrud.DatabaseGeneratedDefaultValue`` had to be introduced in order to mark properties that receive a default value from the database on INSERT. A flag can now be set in the T4 template to enable the decoration of properties with this new attribute.  
+
+|                                                     | INSERT  | Post-INSERT | UPDATE  | Post-Update  |
+|-----------------------------------------------------|---------|-------------|---------|--------------|
+| regular mapped property                             | used    | ignored     | used    | ignored      |
 | DatabaseGenerated (DatabaseGeneratedOption.Identity)| ignored | updated     | ignored | ignored      |
 | DatabaseGenerated (DatabaseGeneratedOption.Computed)| ignored | updated     | ignored | updated      |
-| DatabaseGeneratedDefaultValue                      | ignored | updated     | used    | ignored      |
+| DatabaseGeneratedDefaultValue                       | ignored | updated     | used    | ignored      |
 
 If you wish to use other attributes, or change the default behavior, you can always override the [[default library conventions|Default library conventions]] used by the library. 
 
