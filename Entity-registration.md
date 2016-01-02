@@ -40,7 +40,7 @@ Another option is to manually apply attributes on your existing classes.
     /// <summary>
     /// A class which represents the Employee table.
     /// </summary>
-	[Table("Employee")]
+	[Table("Employees")]
 	public partial class Employee
 	{
 		[Key]
