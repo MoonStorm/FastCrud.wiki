@@ -75,7 +75,7 @@ A breaking change was introduced for database generated values in version 2.3.0.
 |------------------------------------------------------|---------|-------------|---------|--------------|
 | regular mapped property                              | used    | ignored     | used    | ignored      |
 | DatabaseGenerated (DatabaseGeneratedOption.Identity) | ignored | updated     | ignored | ignored      |
-| DatabaseGenerated (DatabaseGeneratedOption.Computed) | ignored | updated     | used    | ignored      |
+| DatabaseGenerated (DatabaseGeneratedOption.Computed) | ignored | updated     | :heavy_exclamation_mark: used    |  :heavy_exclamation_mark: ignored      |
 
 ###### Post 2.3.0
 The breaking change was introduced in order to align the logic behind the ``DatabaseGenerated`` attribute with its [MSDN definition](https://msdn.microsoft.com/en-us/library/system.componentmodel.dataannotations.schema.databasegeneratedoption(v=vs.110).aspx) and for supporting computed columns.  
@@ -86,8 +86,8 @@ Originally, default database assigned values were handled by ``DatabaseGenerated
 |-----------------------------------------------------|---------|-------------|---------|--------------|
 | regular mapped property                             | used    | ignored     | used    | ignored      |
 | DatabaseGenerated (DatabaseGeneratedOption.Identity)| ignored | updated     | ignored | ignored      |
-| :heavy_exclamation_mark: DatabaseGenerated (DatabaseGeneratedOption.Computed)| ignored | updated     | ignored | updated      |
-| :heavy_exclamation_mark: DatabaseGeneratedDefaultValue                       | ignored | updated     | used    | ignored      |
+| DatabaseGenerated (DatabaseGeneratedOption.Computed)| ignored | updated     | :heavy_exclamation_mark: ignored | :heavy_exclamation_mark: updated      |
+| :heavy_exclamation_mark: DatabaseGeneratedDefaultValue | ignored | updated     | used    | ignored      |
 
 It is our recommendation now that the non-identity type default values coming from the database to be ignored, and have these values set directly on the entities prior to their insertion. 
 
