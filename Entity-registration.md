@@ -83,8 +83,8 @@ In order to align the logic behind the ``DatabaseGenerated`` attribute with its 
 |                                                    | INSERT  | Post-INSERT | UPDATE  | Post-Update  |
 |----------------------------------------------------|---------|-------------|---------|--------------|
 | regular mapped property                            | used    | ignored     | used    | ignored      |
-| DatabaseGenerated(DatabaseGeneratedOption.Identity)| ignored | updated     | ignored | ignored      |
-| DatabaseGenerated(DatabaseGeneratedOption.Computed)| ignored | updated     | ignored | updated      |
+| DatabaseGenerated (DatabaseGeneratedOption.Identity)| ignored | updated     | ignored | ignored      |
+| DatabaseGenerated (DatabaseGeneratedOption.Computed)| ignored | updated     | ignored | updated      |
 | DatabaseGeneratedDefaultValue                      | ignored | updated     | used    | ignored      |
 
 If you wish to use other attributes, or change the default behavior, you can always override the [[default library conventions|Default library conventions]] used by the library. 
