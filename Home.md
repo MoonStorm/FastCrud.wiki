@@ -2,9 +2,9 @@
 
 * using Dapper.FastCrud
 * OrmConfiguration.DefaultDialect = SqlDialect.MsSql|MySql|SqLite|PostgreSql
-* **Insert**:   
-    // newEntity will have its properties partially updated with the db generated values on return  
-    dbConnection.Insert(newEntity);   
+* **Insert**:       
+    dbConnection.Insert(newEntity);  
+    ``newEntity`` will have its properties partially updated with the db generated values on return  
 * **Select by primary key**:   
     dbConnection.Get(new Asset {Id = 10});
 * **Select all**:   
@@ -17,8 +17,8 @@
                 .Top(20)  
                 .WithParameters(new {FirstNameParam: "John"});
 * **Update by primary key**:   
-    // updatedEntity will have its properties partially updated with the db generated values on return  
-    dbConnection.Update(updatedEntity);
+    dbConnection.Update(updatedEntity);   
+    ``updatedEntity`` will have its properties partially updated with the db generated values on return  
 * **Update all**:   
     dbConnection.BulkUpdate(new Asset {Name = "Unknown"});
 * **Update record set**:   
