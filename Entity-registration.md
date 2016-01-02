@@ -71,11 +71,11 @@ Another option is to manually apply attributes on your existing database entity 
 
 A breaking change was introduced for database generated values in version 2.3.0. Here are the effects on the property values, pre and post 2.3.0.
 ###### Pre 2.3.0
-|                                                      |INSERT |Post-INSERT|UPDATE | Post-UPDATE |
+|                                                      |INSERT |Post - INSERT|UPDATE | Post - UPDATE |
 |------------------------------------------------------|-------|-----------|-------|-------------|
 | regular mapped property                              |used   |ignored    |used   | ignored     |
-| DatabaseGenerated(DatabaseGeneratedOption.Identity) |ignored|updated    |ignored| ignored     |
-| DatabaseGenerated(DatabaseGeneratedOption.Computed) |ignored|updated    |:heavy_exclamation_mark:used|:heavy_exclamation_mark:ignored|
+| DatabaseGenerated (DatabaseGeneratedOption.Identity) |ignored|updated    |ignored| ignored     |
+| DatabaseGenerated (DatabaseGeneratedOption.Computed) |ignored|updated    |:heavy_exclamation_mark:used|:heavy_exclamation_mark:ignored|
 
 ###### Post 2.3.0
 The breaking change was introduced in order to align the logic behind the ``DatabaseGenerated`` attribute with its [MSDN definition](https://msdn.microsoft.com/en-us/library/system.componentmodel.dataannotations.schema.databasegeneratedoption(v=vs.110).aspx) and for supporting computed columns.  
