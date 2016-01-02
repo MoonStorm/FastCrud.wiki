@@ -80,7 +80,7 @@ A breaking change was introduced for database generated values in version 2.3.0.
 ###### Post 2.3.0
 The breaking change was introduced in order to align the logic behind the ``DatabaseGenerated`` attribute with its [MSDN definition](https://msdn.microsoft.com/en-us/library/system.componentmodel.dataannotations.schema.databasegeneratedoption(v=vs.110).aspx) and for supporting computed columns.  
 
-Originally, default database assigned values were handled by ``DatabaseGeneratedOption.Computed``. Since this option is now being used by computed columns, a new proprietary attribute ``Dapper.FastCrud.DatabaseGeneratedDefaultValue`` had to be introduced in order to mark the properties that receive a default value from the database on INSERT. A flag can now be set in the 2.3.0 T4 template to enable the decoration of properties with this new attribute.  
+Originally, default database assigned values were handled by ``DatabaseGeneratedOption.Computed``. Since this option is now being used by computed columns, a new custom attribute ``Dapper.FastCrud.DatabaseGeneratedDefaultValue`` had to be introduced in order to mark the properties that receive a default value from the database on INSERT. A flag can now be set in the 2.3.0 T4 template to enable the decoration of properties with this new attribute.  
 
 |                                                     | INSERT  | Post-INSERT | UPDATE  | Post-Update  |
 |-----------------------------------------------------|---------|-------------|---------|--------------|
@@ -91,7 +91,7 @@ Originally, default database assigned values were handled by ``DatabaseGenerated
 
 It is our recommendation now that the non-identity type default values coming from the database to be ignored, and have these values set directly on the entities prior to their insertion. 
 
-If you still wish though to grab the default values from the database, update the T4 template with the new version, set ``IgnoreColumnDefaultValues`` to false in your  template configuration and re-generate your entities. For this scenario you'll also need the ``Dapper.FastCrud`` installed as a NuGet package in the project that contains the template.
+If you still wish though to grab the default values from the database, set ``IgnoreColumnDefaultValues`` to false in your  template configuration and re-generate your entities. For this scenario you'll also need the ``Dapper.FastCrud`` installed as a NuGet package in the project that contains the template for referencing the custom attribute.
 
 If you want to use other attributes, or change the default behavior, you can always override the [[default library conventions|Default library conventions]] used by the library. 
 
