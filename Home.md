@@ -8,7 +8,7 @@
 * **Select by primary key(s)**:   
     dbConnection.Get(new Asset {Id = 10});
 * **Select all**:   
-    dbConnection.Find<Asset>();
+    dbConnection.Find<Entity>();
 * **Select record set**: 
     dbConnection.Find<Entity>(statement => statement  
                 .Where($"{nameof(Entity.FirstName):C}=@FirstNameParam")  
@@ -27,12 +27,12 @@
 * **Delete by primary key(s)**:   
     dbConnection.Delete(new Asset {Id = 10});
 * **Delete all**:   
-    dbConnection.BulkDelete<Asset>();
+    dbConnection.BulkDelete<Entity>();
 * **Delete record set**:   
     dbConnection.BulkDelete<Asset>(statement => statement  
       .Where($"{nameof(Asset.IsLost)=1}"));
 * **Count all**:   
-    dbConnection.Count<Asset>();
+    dbConnection.Count<Entity>();
 * **Count record set**:
     dbConnection.Count<Asset>(statement => statement  
                 .Where($"{nameof(Asset.Name):C}=@AssetNameParam")  
