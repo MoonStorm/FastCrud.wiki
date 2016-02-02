@@ -42,7 +42,7 @@
 async methods have an identical usage
 ***
 
-As you've noticed in the previous examples, a number of options are immediately available for tweaking the statement:
+As you've noticed in the previous examples, a number of options are immediately available for tweaking the statement. Their availability varies by type of operation.
 * WithTimeout() - Note: the default timeout can be set instead via OrmConfiguration.DefaultSqlStatementOptions 
 * AttachToTransaction()
 * WithEntityMappingOverride()
