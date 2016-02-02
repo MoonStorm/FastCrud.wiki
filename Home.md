@@ -42,7 +42,27 @@
 async methods have an identical usage
 ***
 
+As you've noticed in the previous examples, a number of options are immediately available for tweaking the statement:
+* WithTimeout() - Note: the default timeout can be set instead via OrmConfiguration.DefaultSqlStatementOptions 
+* AttachToTransaction()
+* WithEntityMappingOverride()
+* Top()
+* OrderBy()
+* Skip()
+* StreamResults()
+* Where()
+* WithParameters()
 
+e.g.:
+```
+dbConnection.Insert(entityToInsert, statement =>statement    
+  .AttachToTransaction(dbTransaction)
+  .WithTimeout(TimeSpan.FromSeconds(10)));
+```
+
+***
+
+For more information, please check the following sections:
 - [[Installation|Installation]]
 - [[Entity registration|Entity registration]]
 - [[Multiple mappings|Multiple mappings]]
