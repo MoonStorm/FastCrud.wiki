@@ -7,12 +7,12 @@ Alternatively you can have other mappings tweaked for the same entities, which c
         .GetDefaultEntityMapping<Employee>()
         .Clone() // clone it if you don't want to modify the default
         .UpdatePropertiesExcluding(prop=>prop.IsExcludedFromUpdates=true, nameof(Employee.LastName));
+
     databaseConnection.Update(
         new Employee { 
             Id=id, 
             LastName="The only field that is going to get updated"
-        }, 
-        entityMappingOverride:customMapping);
+        }, statement => statement.WithEntityMappingOverride(customMapping));
 ```
 In the previous example, only the ``LastName`` field will be updated. 
 
