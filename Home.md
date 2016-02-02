@@ -23,14 +23,14 @@
     dbConnection.BulkUpdate(new Asset {Name = "Unknown"});
 * **Update record set**:   
     dbConnection.BulkUpdate(new Asset {IsLost = true}, statement => statement  
-      .Where(@"{nameof(Asset.Name)='Unknown'}"));
+      .Where(@"{nameof(Asset.Name):C}='Unknown'"));
 * **Delete by primary key(s)**:   
     dbConnection.Delete(new Asset {Id = 10});
 * **Delete all**:   
     dbConnection.BulkDelete<Entity>();
 * **Delete record set**:   
     dbConnection.BulkDelete<Asset>(statement => statement  
-      .Where($"{nameof(Asset.IsLost)=1}"));
+      .Where($"{nameof(Asset.IsLost):C}=1"));
 * **Count all**:   
     dbConnection.Count<Entity>();
 * **Count record set**:
