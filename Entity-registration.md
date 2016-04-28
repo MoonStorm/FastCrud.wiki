@@ -11,7 +11,7 @@ For example, let's assume we want a class library project to hold our db entitie
 - Make a copy of the ``SampleModelGeneratorConfig.tt`` config file. Rename it as you wish. Let's say we've named it ``MyModelGeneratorConfig.tt`` and we've placed it in the same location as the sample config file. Make sure that the  copied file has ``BuildAction`` set to ``None`` and ``CustomTool`` set to  ``TextTemplatingFileGenerator`` in the properties of that file.    
 - Remove the ``TextTemplatingFileGenerator`` value of the ``Custom Tool`` property for the ``SampleModelGeneratorConfig.tt`` file. That is just a sample and we don't want for it to be active.    
 - Add a new ``Application Configuration File`` inside the ``Models`` folder through the IDE's ``Add New Item``. Let's assume we named it ``MyModels.config``. Open it up and add a new connection string to its ``configuration`` section, same as you'd do in a regular ``app.config`` or ``web.config`` file.  
-```
+```xml
     <?xml version="1.0" encoding="utf-8"?>
     <configuration>
         <connectionStrings>
@@ -22,7 +22,7 @@ For example, let's assume we want a class library project to hold our db entitie
     </configuration>
 ```
 - Adjust the parameters inside the ``MyModelGeneratorConfig.tt`` file:
-```
+```c#
 ...
     ConnectionStringName = "EntityGeneration"; // if only one conn string is present in the .config file, this can also be blank
     ConfigPath = @"MyModels.config"; // relative path
@@ -36,7 +36,7 @@ Keep in mind that you can have multiple class libraries or even different namesp
 #### Registration via attributes
 Another option is to manually apply attributes on your existing classes. 
 
-```
+```c#
     /// <summary>
     /// A class which represents the Employee table.
     /// </summary>
@@ -99,7 +99,7 @@ You can provide additional attributes for your entities in separate metadata cla
 In the following example, attributes are added in a private class which lives inside a partial class, leaving intact the original one. Notice the ``MetadataType`` attribute.
 
 Employee.cs
-```
+```c#
     public partial class Employee
     {
          public int UserId { get; set; }
@@ -107,7 +107,7 @@ Employee.cs
 ```
 
 EmployeeMetadata.cs
-```
+```c#
     [MetadataType(typeof(EmployeeMetadata))]
     public partial class Employee
     {
@@ -122,7 +122,7 @@ EmployeeMetadata.cs
 
 #### Fluent registration
 You can also register the entities at runtime. 
-```
+```c#
     OrmConfiguration.RegisterEntity<Building>()
         .SetTableName("Buildings")
         .SetProperty(building => buildingRenovationDate)
@@ -133,7 +133,7 @@ You can also register the entities at runtime.
 ```
 
 Or, if you want the library to give you a hand:
-```
+```c#
 GetDefaultEntityMapping<TEntity>()
     OrmConfiguration.GetDefaultEntityMapping<Building>()
         .SetTableName("Buildings")
