@@ -1,46 +1,95 @@
 #### Usage
+```c#
+using Dapper.FastCrud
+OrmConfiguration.DefaultDialect = SqlDialect.MsSql|MySql|SqLite|PostgreSql
+```
+### Inserting
 
-* using Dapper.FastCrud
-* OrmConfiguration.DefaultDialect = SqlDialect.MsSql|MySql|SqLite|PostgreSql
-* **Insert**:       
-    dbConnection.Insert(newEntity);  
-    ``newEntity`` will have its properties partially updated with the db generated values on return  
-* **Select by primary key(s)**:   
-    dbConnection.Get(new Asset {Id = 10});
-* **Select all**:   
-    dbConnection.Find<Entity>();
-* **Select record set**: 
+```c#
+dbConnection.Insert(newEntity);  
+```
+
+``newEntity`` will have its properties partially updated with the db generated values on return  
+
+### Select
+
+##### Select by primary key(s)
+
+```c#
+dbConnection.Get(new Asset {Id = 10});
+```
+
+##### Select All
+```c#
+dbConnection.Find<Entity>();
+```
+##### Select record set
+```c#
     dbConnection.Find<Entity>(statement => statement  
                 .Where($"{nameof(Entity.FirstName):C}=@FirstNameParam")  
                 .OrderBy($"{nameof(Entity.LastName):C} DESC")  
                 .Skip(10)  
                 .Top(20)  
                 .WithParameters(new {FirstNameParam: "John"});
-* **Update by primary key(s)**:   
-    dbConnection.Update(updatedEntity);   
-    ``updatedEntity`` will have its properties partially updated with the db generated values on return  
-* **Update all**:   
-    dbConnection.BulkUpdate(new Asset {Name = "Unknown"});
-* **Update record set**:   
-    dbConnection.BulkUpdate(new Asset {IsLost = true}, statement => statement  
+```
+
+### Update
+
+##### Update by primary key(s)
+
+```c#    
+dbConnection.Update(updatedEntity);   
+```
+
+``updatedEntity`` will have its properties partially updated with the db generated values on return  
+
+##### Update all
+```c#
+dbConnection.BulkUpdate(new Asset {Name = "Unknown"});
+```    
+
+##### Update record set
+```c#
+dbConnection.BulkUpdate(new Asset {IsLost = true}, statement => statement  
       .Where(@"{nameof(Asset.Name):C}='Unknown'"));
-* **Delete by primary key(s)**:   
-    dbConnection.Delete(new Asset {Id = 10});
-* **Delete all**:   
-    dbConnection.BulkDelete<Entity>();
-* **Delete record set**:   
+```      
+
+### Delete 
+
+##### Delete by primary key(s)
+```c#
+dbConnection.Delete(new Asset {Id = 10});
+```    
+##### Delete all
+```c#
+dbConnection.BulkDelete<Entity>();
+```    
+
+##### Delete record set
+```c#
     dbConnection.BulkDelete<Asset>(statement => statement  
       .Where($"{nameof(Asset.IsLost):C}=1"));
-* **Count all**:   
+```      
+
+### Count
+
+##### Count all
+```c#
     dbConnection.Count<Entity>();
-* **Count record set**:
+```    
+
+##### Count record set
+```c#
     dbConnection.Count<Asset>(statement => statement  
                 .Where($"{nameof(Asset.Name):C}=@AssetNameParam")  
                 .WithParameters(new {AssetNameParam=assetName}));
+```
 
+### Async
+Async methods have an identical usage
 
-async methods have an identical usage
 ***
+### Options
 
 As you've noticed in the previous examples, a number of options are immediately available for tweaking the statement. Their availability varies by type of operation.
 * WithTimeout() - Note: the default timeout can be set instead via OrmConfiguration.DefaultSqlStatementOptions 
