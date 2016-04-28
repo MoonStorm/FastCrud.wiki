@@ -9,7 +9,7 @@ In the context of a single entity, the following formatter specifiers can be use
 - I: general delimited identifier
 
 Here is an example of a query using one of the CRUD methods of this library.
-```
+```c#
 dbConnection.Find<Person>(statement => statement  
   .Where($"{nameof(Person.FirstName):C}=@FirstNameParam")  
   .OrderBy($"{nameof(Person.LastName):C} DESC")  
@@ -17,7 +17,7 @@ dbConnection.Find<Person>(statement => statement
 ```
 
 The formatter can be used on its own as well:
-```
+```c#
 var rawSqlQuery = OrmConfiguration.GetSqlBuilder<Person>().Format(
         $@" SELECT {nameof(Person.FirstName):C}
             FROM {nameof(Person):T}
@@ -30,7 +30,7 @@ There is no need to use delimiters and you can stop worrying about mismatched ta
 
 When you need to reference other entities in the context of your main entity, things are becoming slightly more complex.
 
-```
+```c#
 dbConnection.Find<Person>(statement => statement  
   .Where($@"{nameof(Person.BuildingId):C} IN 
             (SELECT {Sql.Column<Building>(nameof(Building.Id))} FROM {Sql.Table<Building>()})")));
