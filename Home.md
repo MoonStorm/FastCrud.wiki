@@ -16,7 +16,7 @@ using Dapper.FastCrud
 OrmConfiguration.DefaultDialect = SqlDialect.MsSql|MySql|SqLite|PostgreSql
 ```
 <a name="inserting"/>
-### Inserting
+### Insert
 
 ```c#
 dbConnection.Insert(newEntity);  
