@@ -46,6 +46,8 @@ dbConnection.Find<Entity>();
                 .Top(20)  
                 .WithParameters(new {FirstNameParam: "John"});
 ```
+**:C** is a string formatter, refer to [[SQL statements and clauses|SQL statements and clauses]] for available formatters.
+
 <a name="update"/>
 ### Update
 
