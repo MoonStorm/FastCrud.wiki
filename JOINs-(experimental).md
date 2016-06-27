@@ -23,7 +23,8 @@ public class Employee
   public string LastName { get; set; }
   public string FirstName { get; set; }
   public DateTime BirthDate { get; set; }
-  [ForeignKey("Workstation")] // marks a foreign key and also points to the property holding the related entity
+  // marks a foreign key and also points to the property holding the related entity
+  [ForeignKey("Workstation")] 
   public long? WorkstationId { get; set; }
   public Workstation Workstation { get; set; }
 }
