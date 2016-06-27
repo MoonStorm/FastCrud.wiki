@@ -1,1 +1,0 @@
-Due to the complexity of JOINs, you'll have to deal with this manually for the time being. Again, make extensive use of ``nameof`` and the sql builder present in this library. The experimental support in the provided T4 template or in the library should not be used at this point.
