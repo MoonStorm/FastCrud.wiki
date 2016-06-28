@@ -41,7 +41,9 @@ In order to use a JOIN statement and get the properties linked to the related en
 ##### Select by primary key(s)
 
 ```c#
-dbConnection.Get(new Workstation {WorkstationId = 10}, statement => statement.Include<Employee>());
+dbConnection.Get(
+    new Workstation {WorkstationId = 10}, 
+    statement => statement.Include<Employee>());
 ```
 Without any options defined for the join, a LEFT OUTER JOIN is going to be used by default.
 
