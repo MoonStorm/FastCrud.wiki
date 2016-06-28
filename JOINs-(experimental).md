@@ -1,4 +1,4 @@
-``FastCRUD`` supports JOINs for operations such as ``Get``, ``Find`` and ``Count``by following an opt-in approach.
+``FastCRUD`` supports JOINs in operations such as ``Get``, ``Find`` and ``Count``by following an opt-in approach.
 
 Assuming we're dealing with two tables linked with a foreign key, their mapped entities taking part in a one-to-many relationship would look like the following:
 
