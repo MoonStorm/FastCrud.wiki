@@ -1,3 +1,5 @@
+_**This feature could suffer breaking changes by the time 2.4.0 version passes the BETA period**_
+
 ``FastCRUD`` supports JOINs in operations such as ``Get``, ``Find`` and ``Count``by following an opt-in approach.
 
 Assuming we're dealing with two tables linked with a foreign key, their mapped entities taking part in a one-to-many relationship would look like the following:
@@ -46,7 +48,7 @@ dbConnection.Get(
     statement => statement.Include<Employee>());
 ```
 Without any options defined for the join, a LEFT OUTER JOIN is going to be used by default. 
-_**This behavior could change by the time 2.4.0 version passes the BETA period, so it's advisable to explicitly set the JOIN (see below)**_
+_**This behavior could change by the time 2.4.0 version passes the BETA period**_
 
 ##### Select All
 ```c#
