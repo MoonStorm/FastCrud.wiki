@@ -1,4 +1,4 @@
-_**This feature could suffer breaking changes by the time 2.4.0 version passes the BETA period**_
+_**This feature could see breaking changes introduced while version 2.4.0 is passing through the BETA period**_
 
 ``FastCRUD`` supports JOINs in operations such as ``Get``, ``Find`` and ``Count``by following an opt-in approach.
 
