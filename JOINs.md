@@ -48,7 +48,7 @@ dbConnection.Get(
     statement => statement.Include<Employee>());
 ```
 Without any options defined for the join, a LEFT OUTER JOIN is going to be used by default. 
-_**This behavior could change by the time 2.4.0 version passes the BETA period**_
+_**This behavior could change by the time 2.4.0 version passed the BETA period**_
 
 ##### Select All
 ```c#
