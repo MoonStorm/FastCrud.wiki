@@ -50,7 +50,7 @@ _**This behavior could change by the time 2.4.0 version passes the BETA period, 
 
 ##### Select All
 ```c#
-dbConnection.Find<Workstation>(statement => statement
+    dbConnection.Find<Workstation>(statement => statement
                 .Include<Employee>(join => join.InnerJoin()));
 ```
 ##### Select record set
