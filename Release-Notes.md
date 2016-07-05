@@ -1,5 +1,6 @@
 ### 2.4.0 (beta):
  - Support for JOINs.
+ - Support for .NET Core & .NET Standard.
  - The obsolete extension methods have been removed.
 
 ### 2.3.2:
