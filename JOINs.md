@@ -47,8 +47,7 @@ dbConnection.Get(
     new Workstation {WorkstationId = 10}, 
     statement => statement.Include<Employee>());
 ```
-Without any options defined for the join, a LEFT OUTER JOIN is going to be used by default. 
-_**This behavior could change by the time 2.4.0 version passed the BETA period**_
+Without specifying the type of the join, a LEFT OUTER JOIN is going to be used by default, unless the child entity has foreign key properties made out of non-nullable value types, in which case an INNER JOIN statement will be created. 
 
 ##### Select All
 ```c#
