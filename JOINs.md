@@ -1,6 +1,6 @@
 _**This feature could see breaking changes introduced while version 2.4.0 is passing through the BETA period**_
 
-``FastCRUD`` supports JOINs in operations such as ``Get``, ``Find`` and ``Count``by following an opt-in approach.
+``FastCRUD`` supports JOINs in operations such as ``Get``, ``Find`` and ``Count``by following an opt-in approach. A maximum number of 7 entities can participate in a relationship.
 
 Assuming we're dealing with two tables linked with a foreign key, their mapped entities taking part in a one-to-many relationship would look like the following:
 
