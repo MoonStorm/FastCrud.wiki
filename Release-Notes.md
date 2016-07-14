@@ -1,3 +1,5 @@
+## Dapper.FastCrud
+
 ### 2.4.0 (beta):
  - Added support for JOINs.
  - Added support for .NET Core & .NET Standard.
@@ -54,3 +56,19 @@
 - Updated T4 template for database generated fields and composite primary keys. 
 - Better handling of database generated fields. 
 - Added the data annotation assembly as reference on installation.
+
+## Dapper.FastCrud.ModelGenerator
+### 2.4.0
+- Added support for relationships.
+
+### 2.3.2
+- CRLF fixed in the model generator.
+
+## 2.3.1
+- BREAKING CHANGE: the logic for marking properties with DatabaseGeneratedAttribute has changed. Please check the docs. 
+- BREAKING CHANGE: a proprietary DatabaseGeneratedDefaultValueAttribute was introduced, however this must be enabled in the template. Note that this is a Dapper.FastCrud library feature only. 
+- BREAKING CHANGE: primary keys having their values generated via newid() are marked with DatabaseGenerated(DatabaseGeneratedOption.Identity) in case the generation of the proprietary attribute is turned off. 
+- compatible with any 2.3.x version of Dapper.FastCrud.
+
+## 2.1.0
+- compatible with any 2.0.x, 2.1.x or 2.2.x version of Dapper.FastCrud.
