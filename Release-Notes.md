@@ -58,7 +58,7 @@
 - Added the data annotation assembly as reference on installation.
 
 ## Dapper.FastCrud.ModelGenerator
-### 2.4.0
+### 2.4.0 (BETA)
 - Added support for relationships.
 
 ### 2.3.2
