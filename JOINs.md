@@ -32,7 +32,7 @@ public class Employee
 }
 ```
 
-In this case, we used attributes to define the mappings. You also have the option of defining mappings at runtime or in separate metadata classes.
+In this case, we used attributes to define the mappings. You also have the option of [defining mappings at runtime or in separate metadata classes](https://github.com/MoonStorm/Dapper.FastCRUD/wiki/Entity-registration).
 
 The foreign key attribute marks the relationship between the two entities. It is also meant to point to the property that will hold the instance of the related entity when ``FastCrud`` is instructed to do so. Notice that only the child entity requires to have the relationship defined. The parent entity only holds an optional property of type ``IEnumerable<TChildEntity>``.
 
