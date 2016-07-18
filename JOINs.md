@@ -46,7 +46,7 @@ Without specifying the type of the join, a LEFT OUTER JOIN is going to be used b
 ```c#
 dbConnection.Get(
     new Workstation {WorkstationId = 10}, 
-    statement => statement.Include<Employee>());
+    statement => statement.Include<Employee>(join => join.InnerJoin()));
 ```
 
 ##### Select All
