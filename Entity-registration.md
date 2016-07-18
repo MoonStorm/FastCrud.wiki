@@ -87,7 +87,7 @@ Originally, default database assigned values were handled by ``DatabaseGenerated
 | DatabaseGenerated (DatabaseGeneratedOption.Computed)| ignored | updated     | :heavy_exclamation_mark:ignored | :heavy_exclamation_mark:updated      |
 | :heavy_exclamation_mark:DatabaseGeneratedDefaultValue | ignored | updated     | used    | ignored      |
 
-It is our recommendation now that the non-identity type default values coming from the database to be ignored, and have these values set directly on the entities prior to their insertion. 
+It is our recommendation though that the non-identity type default values coming from the database to be ignored, and have these values set directly on the entities prior to their insertion. 
 
 If you used our T4 template and still wish to grab the default values from the database, update the template to version 2.3, set ``IgnoreColumnDefaultValues`` to false in your  template configuration and re-generate your entities. For this scenario you'll also need the ``Dapper.FastCrud`` installed as a NuGet package in the project that contains the template for referencing the custom attribute.
 
