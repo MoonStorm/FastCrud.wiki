@@ -41,13 +41,12 @@ When a composite key is present on the parent entity, it is recommended to use e
 In order to use a JOIN statement and get the properties linked to the related entities populated, all you have to do is use the ``Include`` method in the statement options. You can do this when querying for entities on either end of a relationship.
 
 ##### Select by primary key(s)
-Without specifying the type of the join, a LEFT OUTER JOIN is going to be used by default, unless the child entity has foreign key properties made out of non-nullable value types, in which case an INNER JOIN statement will be created. To avoid any confusion though, it is recommended that you explicitly set the desired type of join via calls to ``InnerJoin`` or ``LeftOuterJoin`` in the join statement options.
-
 ```c#
 dbConnection.Get(
     new Workstation {WorkstationId = 10}, 
-    statement => statement.Include<Employee>(join => join.InnerJoin()));
+    statement => statement.Include<Employee>());
 ```
+Without specifying the type of the join, a LEFT OUTER JOIN is going to be used by default, unless the child entity has foreign key properties made out of non-nullable value types, in which case an INNER JOIN statement will be created. To avoid any confusion though, it is recommended that you explicitly set the desired type of join via calls to ``InnerJoin`` or ``LeftOuterJoin`` in the join statement options.
 
 ##### Select All
 ```c#
@@ -56,7 +55,6 @@ dbConnection.Get(
 ```
 
 ##### Select record set
-The ``Include`` method comes with its own set of options, not only controlling how the relationship is going to appear in the statement, but also offering an isolated context, linked to the related entity, for all the formattable strings passed in clauses such as ``Where`` and ``OrderBy``. 
 ```c#
     dbConnection.Find<Workstation>(statement => statement  
                 .Where($"{nameof(Workstation.InventoryIndex):C} >= @WorkstationMinInventoryIndex")  
@@ -69,6 +67,7 @@ The ``Include`` method comes with its own set of options, not only controlling h
                     EmployeeFirstName = "John"
                  });
 ```
+The ``Include`` method comes with its own set of options, not only controlling how the relationship is going to appear in the statement, but also offering an isolated context, linked to the related entity, for all the formattable strings passed in clauses such as ``Where`` and ``OrderBy``. 
 
 ##### Count record set
 ```c#
