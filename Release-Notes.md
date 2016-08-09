@@ -5,7 +5,7 @@
  - Added support for .NET Core & .NET Standard.
  - The obsolete extension methods have been removed.
  - Added support for inserting entities mapped to tables having database generated non-key columns and no database generated key columns in SqLite and MySql.
-- Added support for composite primary keys in SqLite.
+ - Added support for composite primary keys in SqLite.
 
 ### 2.3.2:
  - Duplicate delimiters avoided if an already delimited identifier was passed as an alias.
