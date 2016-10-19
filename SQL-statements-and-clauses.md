@@ -13,7 +13,7 @@ Here is an example of a query using one of the CRUD methods of this library.
 dbConnection.Find<Person>(statement => statement  
   .Where($"{nameof(Person.FirstName):C}=@FirstNameParam")  
   .OrderBy($"{nameof(Person.LastName):C} DESC")  
-  .WithParameters(new {FirstNameParam: "John"}));
+  .WithParameters(new {FirstNameParam = "John"}));
 ```
 
 The formatter can be used on its own as well:
