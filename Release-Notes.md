@@ -1,7 +1,7 @@
 ## Dapper.FastCrud
 
 ### 2.4.1:
- - Fixed an issue that was causing duplicate parent entities to be returned in one-to-many relationships. 
+ - Fixed an issue that was causing duplicate entities to be returned in case of JOINs involving one-to-many relationships. 
  - Removed the validation that was stopping TOP and SKIP to be used without the presence of a SORT BY clause. 
 
 ### 2.4.0:
