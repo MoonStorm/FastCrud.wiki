@@ -1,6 +1,10 @@
 ## Dapper.FastCrud
 
-### 2.4.0 (beta):
+### 2.4.1:
+ - Fixed an issue that was causing duplicate parent entities to be returned in one-to-many relationships. 
+ - Removed the validation that was stopping TOP and SKIP to be used without the presence of a SORT BY clause. 
+
+### 2.4.0:
  - Added support for JOINs.
  - Added support for .NET Core & .NET Standard.
  - The obsolete extension methods have been removed.
@@ -21,24 +25,24 @@
 
 ### 2.2.x:
 - BREAKING CHANGE: due to the large number of arguments, in some cases, a new definition was added for all the extension methods and the existing methods were marked as obsolete with some of them losing argument optionality.
-- full support for table and column name overrides.
+- Full support for table and column name overrides.
 - SQL delimiters used throughout.
 - PostgreSql delimiters enforced.
-- default library conventions, easy to override if needed.
-- default SQL statement options.
-- enhanced SQL builder with a SQL formatter provider, with support for formatting specifiers for table (T), column (C) or table and column (TC).
-- support for the MetadataType attribute.
-- fixed the INSERT statement in an MsSql table with triggers.
-- fixed SKIP and TOP clauses for MsSql and SqLite.
-- added bulk update and delete.
+- Default library conventions, easy to override if needed.
+- Default SQL statement options.
+- Enhanced SQL builder with a SQL formatter provider, with support for formatting specifiers for table (T), column (C) or table and column (TC).
+- Support for the MetadataType attribute.
+- Fixed the INSERT statement in an MsSql table with triggers.
+- Fixed SKIP and TOP clauses for MsSql and SqLite.
+- Added bulk update and delete.
 
 ### 2.1.x:
-- fixed missing dependency on Dapper.
+- Fixed missing dependency on Dapper.
 - .NET 4.5 polyfills for string interpolation were removed and a library dependency was added instead.
-- async methods added.
-- count method added.
-- fix for database column name overrides.
-- easier entity registration for code-first.
+- Async methods added.
+- Count method added.
+- Fix for database column name overrides.
+- Easier entity registration for code-first.
 
 ### 2.0.x:
 - All the extensions were moved to Dapper.FastCrud namespace to avoid clashes with other extensions.
@@ -59,7 +63,10 @@
 - Added the data annotation assembly as reference on installation.
 
 ## Dapper.FastCrud.ModelGenerator
-### 2.4.0 (BETA)
+### 2.4.1
+- @ is now added to property names matching keywords or digits.
+
+### 2.4.0
 - Added support for relationships.
 
 ### 2.3.2
