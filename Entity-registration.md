@@ -134,13 +134,20 @@ You can also register the entities at runtime.
 
 Or, if you want the library to give you a hand:
 ```c#
-GetDefaultEntityMapping<TEntity>()
+    OrmConfiguration.GetDefaultEntityMapping<TEntity>();
     OrmConfiguration.GetDefaultEntityMapping<Building>()
         .SetTableName("Buildings")
         .SetProperty(building => building.BuildingId,
-             prop => prop.SetPrimaryKey().SetDatabaseGenerated(DatabaseGeneratedOption.Identity))
-
+             prop => prop.SetPrimaryKey().SetDatabaseGenerated(DatabaseGeneratedOption.Identity));
 ```
+
+To Register a Parent Child relationship
+```c#
+   OrmConfiguration.GetDefaultEntityMapping<Building>()
+      .SetProperty(building => building.OwnerId, 
+         prop => prop.SetChildParentRelationship<Owner>("Owner")); 
+```
+
 The default auto-mapping already contains the registrations for the simple typed properties. In many cases you won't even need to set up your entities at all. Don't forget that you can also override the [[default library conventions|Default library conventions]].
 
 Here are a few examples for the most common scenarios.
