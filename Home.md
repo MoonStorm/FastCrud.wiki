@@ -67,7 +67,7 @@ dbConnection.BulkUpdate(new Asset {Name = "Unknown"});
 ##### Update record set
 ```c#
 dbConnection.BulkUpdate(new Asset {IsLost = true}, statement => statement  
-      .Where(@"{nameof(Asset.Name):C}='Unknown'"));
+      .Where($"{nameof(Asset.Name):C}='Unknown'"));
 ```      
 
 <a name="delete" />
