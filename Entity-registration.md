@@ -8,6 +8,7 @@
 You have several options for registering your entities with the library, setting the table name and describing the properties mapped to db columns.
 
 <a name="autot4"/>
+
 #### Automatic generation via a T4 template from a database schema
 Entity generation can be easily performed by installing the NuGet package ``Dapper.FastCrud.ModelGenerator`` and by creating  your own (``*Config.tt``) files that use the generic template provided in this package. Use the sample config template for inspiration. Do not modify the ``GenericModelGenerator.tt`` as that will prevent future upgrades via NuGet. For this approach, you'll need a LocalDb or an MsSql server that contains the schema. 
 By default the script looks into the ``app.config`` file for a connection string, but I would strongly advise creating a separate ``.config`` file and adjusting your ``*Config.tt`` accordingly. 
@@ -42,6 +43,7 @@ For example, let's assume we want a class library project to hold our db entitie
 Keep in mind that you can have multiple class libraries or even different namespaces inside the same library holding your entities, each with their own ``Config.tt`` file, thus helping you split the database layer based on functionality or on the contrary, can bring under the same roof entities mapped to tables living in different  databases.
 
 <a name="attributeregistration"/>
+
 #### Registration via attributes
 Another option is to manually apply attributes on your existing classes. 
 
@@ -129,6 +131,7 @@ EmployeeMetadata.cs
 
 ```
 <a name="fluentregistration"/>
+
 #### Fluent registration
 You can also register the entities at runtime. 
 ```c#
