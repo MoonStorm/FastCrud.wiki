@@ -10,12 +10,14 @@
 
 
 <a name="usage"/>
-#### Usage 
+
+### Usage
 ```c#
 using Dapper.FastCrud
 OrmConfiguration.DefaultDialect = SqlDialect.MsSql|MySql|SqLite|PostgreSql
 ```
 <a name="inserting"/>
+
 ### Insert
 
 ```c#
@@ -25,6 +27,7 @@ dbConnection.Insert(newEntity);
 ``newEntity`` will have its properties partially updated with the db generated values on return  
 
 <a name="select"/>
+
 ### Select
 
 ##### Select by primary key(s)
@@ -49,6 +52,7 @@ dbConnection.Find<Entity>();
 **:C** is a string formatter, refer to [[SQL statements and clauses|SQL statements and clauses]] for available formatters.
 
 <a name="update"/>
+
 ### Update
 
 ##### Update by primary key(s)
@@ -71,6 +75,7 @@ dbConnection.BulkUpdate(new Asset {IsLost = true}, statement => statement
 ```      
 
 <a name="delete" />
+
 ### Delete 
 
 ##### Delete by primary key(s)
@@ -88,6 +93,7 @@ dbConnection.BulkDelete<Entity>();
       .Where($"{nameof(Asset.IsLost):C}=1"));
 ```      
 <a name="count" />
+
 ### Count
 
 ##### Count all
@@ -103,11 +109,13 @@ dbConnection.BulkDelete<Entity>();
 ```
 
 <a name="async" />
+
 ### Async
 Async methods have an identical usage
 
 ***
 <a name="options" />
+
 ### Options
 
 As you've noticed in the previous examples, a number of options are immediately available for tweaking the statement. Their availability varies by type of operation.
