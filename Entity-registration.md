@@ -48,6 +48,9 @@ Keep in mind that you can have multiple class libraries or even different namesp
 Another option is to manually apply attributes on your existing classes. 
 
 ```c#
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
     /// <summary>
     /// A class which represents the Employee table.
     /// </summary>
