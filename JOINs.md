@@ -24,9 +24,9 @@ public class Employee
   public string FirstName { get; set; }
   public DateTime BirthDate { get; set; }
   // marks a foreign key and also points to the property holding the related entity
-  [ForeignKey("Workstation")] 
+  [ForeignKey(nameof(ParentWorkstation)] 
   public long? WorkstationId { get; set; }
-  public Workstation Workstation { get; set; }
+  public Workstation ParentWorkstation { get; set; }
 }
 ```
 
