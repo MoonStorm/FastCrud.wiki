@@ -107,7 +107,7 @@ If you used our T4 template and still wish to grab the default values from the d
 
 If you want to use other attributes, or change the default behavior, you can always override the [[default library conventions|Default library conventions]] used by the library. 
 
-#### Attributes defined on an external metadata class (NOT SUPPORTED IN .NET CORE)
+#### Attributes defined on an external metadata class (IN .NET FRAMEWORK AND .NET STANDARD 2.1 OR LATER)
 You can provide additional attributes for your entities in separate metadata classes. 
 
 In the following example, attributes are added in a private class which lives inside a partial class, leaving intact the original one. Notice the ``MetadataType`` attribute.
