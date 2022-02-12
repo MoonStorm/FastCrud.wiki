@@ -1,4 +1,10 @@
 ## Dapper.FastCrud
+### 2.6:
+ - Upgraded the Dapper dependency.
+ - Added support for .NET Standard 2.0 and .NET Framework 4.6.1
+ - InsertAsync now calling the corresponding async Dapper method.
+ - Added support for TimeSpan.
+ - CI relocated.
 
 ### 2.4.1:
  - Fixed an issue that was causing duplicate entities to be returned in case of JOINs involving one-to-many relationships. 
