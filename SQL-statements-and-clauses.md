@@ -1,6 +1,6 @@
 The library exposes various methods for constructing raw SQL statements and clauses by using your database mapped entities.
 
-## The embedded SQL formatter in the context of a single entity
+## FstCrud's format specifiers
 
 In the context of an entity type, the following formatter specifiers can be used in a formattable string:
  - ``P`` general SQL parameter
