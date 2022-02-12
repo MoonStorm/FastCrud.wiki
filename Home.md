@@ -16,6 +16,11 @@
 using Dapper.FastCrud
 OrmConfiguration.DefaultDialect = SqlDialect.MsSql|MySql|SqLite|PostgreSql
 ```
+
+
+***
+
+ 
 <a name="inserting"/>
 
 ### Insert
@@ -26,6 +31,10 @@ dbConnection.Insert(newEntity);
 
 ``newEntity`` will have its properties partially updated with the db generated values on return  
 
+
+***
+
+ 
 <a name="select"/>
 
 ### Select
@@ -42,15 +51,22 @@ dbConnection.Find<Entity>();
 ```
 ##### Select record set
 ```c#
-    dbConnection.Find<Entity>(statement => statement  
-                .Where($"{nameof(Entity.FirstName):C}=@FirstNameParam")  
-                .OrderBy($"{nameof(Entity.LastName):C} DESC")  
-                .Skip(10)  
-                .Top(20)  
-                .WithParameters(new {FirstNameParam = "John"});
+var selectParams = new {
+  FirstName = "John"
+}
+dbConnection.Find<Entity>(statement => statement  
+            .Where($"{nameof(Entity.FirstName):C} = {nameof(selectParams.FirstName):P}")  
+            .OrderBy($"{nameof(Entity.LastName):C} DESC")  
+            .Skip(10)  
+            .Top(20)  
+            .WithParameters(selectparams);
 ```
-**:C** is a string formatter, refer to [[SQL statements and clauses|SQL statements and clauses]] for available formatters.
+**:C** and **:P** used here are string formatter specifiers. Please refer to [[SQL statements and clauses|SQL statements and clauses]] for all the available formatter specifiers.
 
+
+***
+
+ 
 <a name="update"/>
 
 ### Update
@@ -69,10 +85,37 @@ dbConnection.BulkUpdate(new Asset {Name = "Unknown"});
 ```    
 
 ##### Update record set
+* Option 1:
+Create a new temporary mapping for partial updating the entities.
 ```c#
+var bulkUpdateParams = new {
+  AssetName = "workstation"
+};
+var partialUpdateMapping = OrmConfiguration.GetDefaultEntityMapping<EmployeeDbEntity>
+                                           .UpdatePropertiesExcluding(prop => prop.IncludeInUpdates(false),
+                                                                      nameof(Asset.IsLost));
+
 dbConnection.BulkUpdate(new Asset {IsLost = true}, statement => statement  
-      .Where($"{nameof(Asset.Name):C}='Unknown'"));
+            .Where($"{nameof(Asset.Name):C} = {nameof(bulkUpdateParams.AssetName):P}"))
+            .WithEntityMappingOverride(partialUpdateMapping);
 ```      
+* Option 2:
+Create a new entity pointing to the same table, having just the primary keys and the properties you require for the update, that can be used strictly for bulk updates.
+
+* Option 3:
+Create your own statement using FastCrud's built-in SQL formatter and run it straight through Dapper. That way you benefit from all the mappings done through FastCrud and the FastCrud's formatter, while still having the flexibility of creating your own SQL statements.
+```c#
+string statement = Sql.Format<Asset>($@"
+     UPDATE {nameof(Asset):T} 
+     SET {nameof(Asset.IsLost):C} = 1
+     WHERE {nameof(Asset.Name):C} = {nameof(bulkUpdateParams.AssetName):P}
+");
+```      
+
+
+***
+
+ 
 
 <a name="delete" />
 
@@ -89,9 +132,15 @@ dbConnection.BulkDelete<Entity>();
 
 ##### Delete record set
 ```c#
-    dbConnection.BulkDelete<Asset>(statement => statement  
-      .Where($"{nameof(Asset.IsLost):C}=1"));
+dbConnection.BulkDelete<Asset>(statement => statement 
+            .Where($"{nameof(Asset.IsLost):C}=1"));
 ```      
+
+
+***
+
+ 
+
 <a name="count" />
 
 ### Count
@@ -103,10 +152,19 @@ dbConnection.BulkDelete<Entity>();
 
 ##### Count record set
 ```c#
+    var countParams = new {
+        AssetName = "workstation";
+    };
+
     dbConnection.Count<Asset>(statement => statement  
-                .Where($"{nameof(Asset.Name):C}=@AssetNameParam")  
-                .WithParameters(new {AssetNameParam=assetName}));
+                .Where($"{nameof(Asset.Name):C} = {nameof(countParams.AssetName:P}")  
+                .WithParameters(countParams));
 ```
+
+
+***
+
+ 
 
 <a name="async" />
 
