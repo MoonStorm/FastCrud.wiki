@@ -2,41 +2,59 @@ The library exposes various methods for constructing raw SQL statements and clau
 
 ## The embedded SQL formatter in the context of a single entity
 
-In the context of a single entity, the following formatter specifiers can be used:
-- T: the delimited table name mapped to the current entity
-- C: the delimited column name mapped to a specified property on the current entity
-- TC: a combination of the above
-- I: general delimited identifier
+In the context of an entity type, the following formatter specifiers can be used in a formattable string:
+ - ``P`` general SQL parameter
+   - Argument type: string
+   - Usage example: 
+            ``{nameof(params.EmployeeName):P}`` results in ``@EmployeeName`` under SQL Server.
 
-Here is an example of a query using one of the CRUD methods of this library.
-```c#
-dbConnection.Find<Person>(statement => statement  
-  .Where($"{nameof(Person.FirstName):C}=@FirstNameParam")  
-  .OrderBy($"{nameof(Person.LastName):C} DESC")  
-  .WithParameters(new {FirstNameParam = "John"}));
-```
+ - ``I`` general delimited identifier
+   - Argument type: string
+   - Usage example: 
+            ``{"identifier":I}`` results in ``[identifier]`` under SQL Server.
 
-The formatter can be used on its own as well:
+ - ``T`` delimited table name or alias of an entity
+   - Argument type: string|Type
+   - Usage example: ``{typeof(Workstation):T}`` or ``{nameof(Workstation):T}`` may result in 
+     - ``[Workstations]`` as the table mapped to the type ``Workstation``, if the type is that of the current entity or any other un-aliased entity already known in the statement through a JOIN statement.
+     - ``[ws]`` if that's how the entity type is known in the statement (either as an aliased main entity or joined entity)
+
+  - ``C`` a column in the scope of the entity being used
+    - argument type: string
+    - usage example: ``{nameof(Building.Name}:C`` results in ``[BuildingName]`` under SQL Server, if that is the column name mapped to the ``Name`` property.
+    - This notation can be used in simple scenarios in WHERE clauses, when running a query under a single main entity.
+
+  - ``TC`` a fully qualified column, which is a combination of T and C described earlier, with limited usage
+    - Argument type: string
+    - Usage example: ``{nameof(Building.Name):TC}`` may result in 
+      - ``[Building].[Name]`` if the type is that of the un-aliased current entity.
+    - This notation can only be used to target the main entity so it becomes fairly useless when multiple entities join the query.
+  
+  - ``of <alias|entity>:TC`` or the shorthand ``of <alias|entity>`` a fully qualified column in the context of multiple entities
+    - Argument type: string
+    - Usage example: ``{nameof(Building.Name):of bldg}`` results in ``[bldg].[Name]`` where ``bldg`` is the alias of ``Building`` in the statement.
+    - This notation ensures that no clashes can occur between the entities present in a statement and is the recommended way of referencing columns. Always remember to alias all your entities in the statement with calls to ``statementOptions => statementOptions.WithAlias`` for the main entity and ``join=>join.ToAlias`` (don't forget ``join => join.FromAlias`` to match the referencing alias) for all the other entities participating in the statement. You can then reference these aliases in all the SQL clauses.
+  
+## Standalone formatter
+The FastCrud formatter can be accessed on its own via ``Sql.Format<Entity>``:
+
 ```c#
 var rawSqlQuery = OrmConfiguration.GetSqlBuilder<Person>().Format(
         $@" SELECT {nameof(Person.FirstName):C}
             FROM {nameof(Person):T}
-            WHERE {nameof(Person.LastName):C} = 'Smith'");
+            WHERE {nameof(Person.LastName):C} = {nameof(params.lastNameSearchParam):P}");
 ```
+Through the generic argument ``Person`` in the example above, we have set up the context of the main entity to ``Person``, allowing for the ``C`` specifiers to resolve correctly. There is no need to use delimiters and you can stop worrying about mismatched table or column names. 
 
-There is no need to use delimiters and you can stop worrying about mismatched table or column names. 
-
-## Referencing other entities
-
-When you need to reference other entities in the context of your main entity, things are becoming slightly more complex.
-
+When it comes to formattable strings (the ones generated via ``$""``), always keep in mind that they only stay in that form if directly assigned to the ``FormattableString`` type. They have to be passed in this form to the FastCrud's formatter, however nothing is stopping us from combining them, may that be for a very complex WHERE clause or a subquery. 
 ```c#
-dbConnection.Find<Person>(statement => statement  
-  .Where($@"{nameof(Person.BuildingId):C} IN 
-            (SELECT {Sql.Column<Building>(nameof(Building.Id))} FROM {Sql.Table<Building>()})")));
+// do not use 'var' as that will resolve the formattable strings
+FormattableString firstNameQuery = $"{nameof(Person.FirstName):C} = {nameof(params.firstNameSearchParam):P}"; 
+FormattableString lastNameQuery = $"{nameof(Person.LastName):C} = {nameof(params.lastNameSearchParam):P}"; 
+
+dbConnection.Find<Person>(statement => statement.Where($"{firstNameQuery} AND {lastNameQuery}"));
+or
+Sql.Format<Person>($"{firstNameQuery} AND {lastNameQuery}");
 ```
-In the example above, we've combined the SQL format specifiers with calls to static methods attached to ``Sql``, which  is exposing a subset of the full SQL builder. Nothing is stopping you from using ``Sql`` exclusively, even for the table name or columns names of the main entity, but it's much easier to use the format specifier as much as possible.
 
-## Full Sql builder
 
-All the methods above are simply helper methods which will eventually hit the full Sql builder. You can get access to it via ``OrmConfiguration.GetSqlBuilder<TEntity>``.
