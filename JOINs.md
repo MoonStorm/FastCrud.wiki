@@ -73,7 +73,7 @@ public class WorkstationDbEntity
   public int AccessLevel { get; set; }
   public int InventoryIndex { get; set; }
 
-  public IEnumerable<Employee> Employees { get; set; }
+  public IEnumerable<Employee>? Employees { get; set; }
 }
 ```
 
@@ -90,7 +90,7 @@ public class EmployeeDbEntity
 
   [ForeignKey(nameof(Workstation)] 
   public long? WorkstationId { get; set; }
-  public WorkstationDbEntity Workstation { get; set; }
+  public WorkstationDbEntity? Workstation { get; set; }
 }
 ```
 
@@ -112,7 +112,7 @@ public class StudentDbEntity
   [Column(Order = 2)]
   public string LastName { get; set; }
 
-  public IEnumerable<BookDbEntity> Books { get; set; }
+  public IEnumerable<BookDbEntity>? Books { get; set; }
 }
 ```
 ```c#
@@ -133,6 +133,59 @@ public class BookDbEntity
   [Column(Order = 2)]
   public string LastName { get; set; }
 
-  public StudentdbEntity Student { get; set; }
+  public StudentdbEntity? Student { get; set; }
 }
 ```
+
+### Referencing same entity
+When we have to deal with multiple relationships to the same entity, we have to make use of the ``InverseProperty`` attribute on the navigation property denoting the collection of child entities pointing to the corresponding navigation property on the child entity. 
+
+```c#
+[Table("Students")]
+public class StudentDbEntity
+{
+  [Key]
+  [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+  public int StudentId { get; set; }
+  
+  public string FirstName { get; set; }
+  public string LastName { get; set; }
+
+  [ForeignKey(nameof(OnlineTeacher))]
+  public int OnlineTeacherId { get; set; }
+  [ForeignKey(nameof(ClassroomTeacher)]
+  public int ClassroomTeacherId {get; set; }
+
+  public TeacherDbEntity? OnlineTeacher { get; set; }
+  public TeacherDbEntity? ClassroomTeacher { get; set; }
+}
+```
+```c#
+[Table("Teachers")]
+public class TeacherDbEntity
+{
+  [Key]
+  [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+  public int TeacherId { get; set; }
+
+  [InverseProperty(nameof(Student.OnlineTeacher)]
+  public IEnumerable<StudentDbEntity> OnlineStudents { get; set; }
+  [InverseProperty(nameof(Student.ClassroomTeacher)]
+  public IEnumerable<StudentDbEntity> ClassroomStudents {get; set; }
+}
+```
+In the query, we have to provide additional information in order to properly identify the relationship involved in the JOIN.
+```C#
+databaseConnection.Find<StudentDbEntity>(statement => statement
+    .WithAlias("student")
+    .Include<TeacherDbEntity>(join => join.WithAlias("onlineTeacher")
+                                          .Referencing<StudentDbEntity>(relationship => relationship
+                                                     .FromProperty(student => student.OnlineTeacher)
+                                                     .ToProperty(teacher => teacher.OnlineStudents)))
+    .Include<TeacherDbEntity>(join => join.WithAlias("classroomTeacher")
+                                          .Referencing<StudentDbEntity>(relationship => relationship
+                                                     .FromProperty(student => student.ClassroomTeacher)
+                                                     .ToProperty(teacher => teacher.ClassroomStudents)))
+    .Where($"{nameof(Student.FirstName):of student} = {nameof(queryParams.FirstName):P}");
+```
+
