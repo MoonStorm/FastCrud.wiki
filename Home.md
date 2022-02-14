@@ -117,19 +117,27 @@ dbConnection.BulkDelete<Asset>(statement => statement
 
 ### Count all
 ```c#
-    dbConnection.Count<Entity>();
+    dbConnection.Count<Teacher>();
 ```    
 
 ### Count record set
 ```c#
     var countParams = new {
-        AssetName = "workstation";
+        TeacherFirstName = "John";
     };
 
-    dbConnection.Count<Asset>(statement => statement  
-                .Where($"{nameof(Asset.Name):C} = {nameof(countParams.AssetName:P}")  
+    dbConnection.Count<Teacher>(statement => statement  
+                .Where($"{nameof(Teacher.FirstName):C} = {nameof(countParams.TeacherFirstName:P}")  
                 .WithParameters(countParams));
 ```
+Joins are accepted here as well, however since this is passed down to the database, be careful to only join with relationships having at most ONE  referenced entity. Let's pick an example:
+  * The `Teacher` entity above is set up to reference `Student` entities in a parent-child relationship.
+  * If we were to use a `Find` method having `Teacher` as the main entity and we ask for `Student` to be included as well then:
+    1. We would receive back a unique list of `Teacher` entities.
+    2. Every `Teacher` entity's `Student` collection navigation property will be filled up with unique `Student` entities.
+  * However, if we use a `Count` method:
+    1. The query causes duplicate `Teacher` entities to be counted. FastCrud has no way of helping in this case since the entities themselves are not passed from the database. In other words, if "Teacher 1" had 10 students assigned and "Teacher 2" had 20, if we ask the database to count the teachers with students joined, irrespective whether we have asked for an INNER or LEFT JOIN, in this case we would receive a count of 30 teacher records.
+    
 
 <a name="async" />
 
