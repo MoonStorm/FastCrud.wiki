@@ -2,9 +2,7 @@
 + [Code first](#codefirst)
 + [Semi-POCO using metdata classes](#metadata)
 + [Fluent Registration](#fluentregistration)
-+ [Auto T4 template](#autot4)
-+ [Common Scenarios](#commonscenarios)
-
++ [Database first (limited to SQL Server)](#autot4)
 
 You have several options for registering your entities with the library, setting the table name and describing the properties mapped to db columns.
 
@@ -152,6 +150,7 @@ Here are a few examples for the most common scenarios.
 | trigger on UPDATE     | RefreshOnUpdates(true)                                |
 | trigger on INSERT     | RefreshOnInserts(true)                                |
 | default value         | IncludeInInserts(false).RefreshOnInserts(true         |
+
 <a name="autot4"/>
 
 ### Automatic generation via a T4 template from a database schema (pending publish on NuGet for some critical fixes in v3.0)
