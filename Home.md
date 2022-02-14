@@ -1,14 +1,3 @@
-## Table of Contents
-+ [Usage](#usage)
-+ [Inserting](#inserting)
-+ [Select](#select)
-+ [Update](#update)
-+ [Delete](#delete)
-+ [Count](#count)
-+ [Async](#async)
-+ [More Info](#moreinfo)
-
-
 <a name="usage"/>
 
 ### Usage
@@ -194,12 +183,3 @@ dbConnection.Insert(entityToInsert, statement =>statement
   .WithTimeout(TimeSpan.FromSeconds(10)));
 ```
 
-***
-<a name="moreinfo" />
-For more information, please check the following sections:
-- [[Installation|Installation]]
-- [[Entity registration|Entity registration]]
-- [[Multiple mappings|Multiple mappings]]
-- [[SQL statements and clauses|SQL statements and clauses]]
-- [[Default library conventions|Default library conventions]]
-- [[JOINs|JOINs]]
