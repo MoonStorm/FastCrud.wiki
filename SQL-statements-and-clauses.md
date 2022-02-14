@@ -39,7 +39,7 @@ In the context of an entity type, the following formatter specifiers can be used
 The FastCrud formatter can be accessed on its own via ``Sql.Format<Entity>``:
 
 ```c#
-var rawSqlQuery = OrmConfiguration.GetSqlBuilder<Person>().Format(
+var rawSqlQuery = Sql.Format<Person>(
         $@" SELECT {nameof(Person.FirstName):C}
             FROM {nameof(Person):T}
             WHERE {nameof(Person.LastName):C} = {nameof(params.lastNameSearchParam):P}");
