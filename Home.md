@@ -1,18 +1,14 @@
 <a name="usage"/>
 
-### Usage
+## Usage
 ```c#
 using Dapper.FastCrud
 OrmConfiguration.DefaultDialect = SqlDialect.MsSql|MySql|SqLite|PostgreSql
 ```
 
-
-***
-
- 
 <a name="inserting"/>
 
-### Insert
+## Insert
 
 ```c#
 dbConnection.Insert(newEntity);  
@@ -21,24 +17,21 @@ dbConnection.Insert(newEntity);
 ``newEntity`` will have its properties partially updated with the db generated values on return  
 
 
-***
-
- 
 <a name="select"/>
 
-### Select
+## Select
 
-##### Select by primary key(s)
+### Select by primary key(s)
 
 ```c#
 dbConnection.Get(new Asset {Id = 10});
 ```
 
-##### Select All
+### Select All
 ```c#
 dbConnection.Find<Entity>();
 ```
-##### Select record set
+### Select record set
 ```c#
 var selectParams = new {
   FirstName = "John"
@@ -53,14 +46,11 @@ dbConnection.Find<Entity>(statement => statement
 **:C** and **:P** used here are string formatter specifiers. Please refer to [[SQL statements and clauses|SQL statements and clauses]] for all the available formatter specifiers.
 
 
-***
-
- 
 <a name="update"/>
 
-### Update
+## Update
 
-##### Update by primary key(s)
+### Update by primary key(s)
 
 ```c#    
 dbConnection.Update(updatedEntity);   
@@ -68,12 +58,12 @@ dbConnection.Update(updatedEntity);
 
 ``updatedEntity`` will have its properties partially updated with the db generated values on return  
 
-##### Update all
+### Update all
 ```c#
 dbConnection.BulkUpdate(new Asset {Name = "Unknown"});
 ```    
 
-##### Update record set
+### Update record set
 * Option 1:
 Create a new temporary mapping for partial updating the entities.
 ```c#
@@ -102,44 +92,35 @@ string statement = Sql.Format<Asset>($@"
 ```      
 
 
-***
-
- 
-
 <a name="delete" />
 
-### Delete 
+## Delete 
 
-##### Delete by primary key(s)
+### Delete by primary key(s)
 ```c#
 dbConnection.Delete(new Asset {Id = 10});
 ```    
-##### Delete all
+### Delete all
 ```c#
 dbConnection.BulkDelete<Entity>();
 ```    
 
-##### Delete record set
+### Delete record set
 ```c#
 dbConnection.BulkDelete<Asset>(statement => statement 
             .Where($"{nameof(Asset.IsLost):C}=1"));
 ```      
 
-
-***
-
- 
-
 <a name="count" />
 
-### Count
+## Count
 
-##### Count all
+### Count all
 ```c#
     dbConnection.Count<Entity>();
 ```    
 
-##### Count record set
+### Count record set
 ```c#
     var countParams = new {
         AssetName = "workstation";
@@ -150,20 +131,14 @@ dbConnection.BulkDelete<Asset>(statement => statement
                 .WithParameters(countParams));
 ```
 
-
-***
-
- 
-
 <a name="async" />
 
-### Async
+## Async
 Async methods have an identical usage
 
-***
 <a name="options" />
 
-### Options
+## Options
 
 As you've noticed in the previous examples, a number of options are immediately available for tweaking the statement. Their availability varies by type of operation.
 * WithTimeout() - Note: the default timeout can be set instead via OrmConfiguration.DefaultSqlStatementOptions 
