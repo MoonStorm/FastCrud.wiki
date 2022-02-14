@@ -163,7 +163,7 @@ As you've noticed in the previous examples, a number of options are immediately 
   * Don't forget to use `OrderBy` when using any of these.
 * Where
   * Filters the records returned by the query. 
-  * When it comes to SQL clauses in general, FastCrud accepts formattable strings as parameters. While you can pass them inline with the $ symbol, keep in mind that they can also be merged, however when doing so they have to be assigned directly to a ``FormattableString`` type. 
+  * When it comes to SQL clauses in general, FastCrud accepts formattable strings as parameters. While you can pass them inline with the $ symbol, keep in mind that they can also be merged, however when doing so they have to be assigned directly to a ``FormattableString`` type (more information on this topic can be found [[here|SQL statements and clauses]]):
 ```c#
 // do not use 'var' as that will resolve the formattable strings
 FormattableString firstNameQuery = $"{nameof(Person.FirstName):C} = {nameof(params.firstNameSearchParam):P}"; 
@@ -171,7 +171,6 @@ FormattableString lastNameQuery = $"{nameof(Person.LastName):C} = {nameof(params
 
 dbConnection.Find<Person>(statement => statement.Where($"{firstNameQuery} AND {lastNameQuery}"));
 ```
-  * For more information, head over to [[SQL statements and clauses|SQL statements and clauses]].
 * WithParameters
   * Sets the parameters to be used by the statement.
 * When
