@@ -141,12 +141,15 @@ Async methods have an identical usage
 ## Options
 
 As you've noticed in the previous examples, a number of options are immediately available for tweaking the statement. Their availability varies by type of operation.
-* WithTimeout() - Note: the default timeout can be set instead via OrmConfiguration.DefaultSqlStatementOptions 
+* WithTimeout() 
+  * The default timeout can be set instead via OrmConfiguration.DefaultSqlStatementOptions.
+* WithAlias() 
+  * It is recommended to always use aliases when the statement contains multiple entities.
 * AttachToTransaction()
 * WithEntityMappingOverride()
-* Top()
 * OrderBy()
-* Skip()
+* Top&Skip()
+  * Don't forget to use `OrderBy` when using any of these.
 * StreamResults()
 * Where()
 * WithParameters()
