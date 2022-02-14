@@ -1,9 +1,15 @@
-``FastCRUD`` supports JOINs in operations such as ``Get``, ``Find`` and ``Count``by following an opt-in approach. A maximum number of 7 entity types can participate in a query.
+``FastCRUD`` supports JOINs in operations such as ``Get``, ``Find`` and ``Count``by following an opt-in approach. There is no restriction on the number of entities that you can use in a statement. All the examples use the code first approach, since that is easy to visualize, however you can easily define the relationship at runtime using fluent registration.
 
-Assuming we're dealing with two tables linked with a foreign key, their mapped entities taking part in a one-to-many relationship would look like the following:
+## One-to-many relationships
+
+<a name="registration-one-to-many"/>
+
+ - The child entity requires to have the ``ForeignKey`` attribute applied on the foreign key(s), pointing to the navigation property. 
+ - The parent entity should have a property of type ``IEnumerable<TChildEntity>``.
 
 ```c#
-public class Workstation
+[Table("Workstations")]
+public class WorkstationDbEntity
 {
   [Key]
   [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
@@ -11,11 +17,14 @@ public class Workstation
   public string Name { get; set; }
   public int AccessLevel { get; set; }
   public int InventoryIndex { get; set; }
+
   public IEnumerable<Employee> Employees { get; set; }
 }
 ```
+
 ```c#
-public class Employee
+[Table("Employees")]
+public class EmployeeDbEntity
 {
   [Key]
   [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
@@ -23,22 +32,69 @@ public class Employee
   public string LastName { get; set; }
   public string FirstName { get; set; }
   public DateTime BirthDate { get; set; }
-  // marks a foreign key and also points to the property holding the related entity
-  [ForeignKey(nameof(ParentWorkstation)] 
+
+  [ForeignKey(nameof(Workstation)] 
   public long? WorkstationId { get; set; }
-  public Workstation ParentWorkstation { get; set; }
+  public WorkstationDbEntity Workstation { get; set; }
 }
 ```
 
-In this case, we used attributes to define the mappings. You also have the option of [defining mappings at runtime or in separate metadata classes](https://github.com/MoonStorm/Dapper.FastCRUD/wiki/Entity-registration).
+The foreign key attribute marks the relationship between the two entities. It is also meant to point to the navigation property that will hold the instance of the related entity when ``FastCrud`` is instructed to do so.
 
-The foreign key attribute marks the relationship between the two entities. It is also meant to point to the property that will hold the instance of the related entity when ``FastCrud`` is instructed to do so. Notice that only the child entity requires to have the relationship defined. The parent entity only holds an optional property of type ``IEnumerable<TChildEntity>``.
+<a name="registration-one-to-many-composite-keys"/>
 
-When a composite key is present on the parent entity, it is recommended to use extra ``Column(Order = x)`` attributes on the primary keys of the main entity with order values matching the ones set up in the extra attributes on the foreign key properties on the child entity.
+### One-to-many relationships for entities with composite keys
+
+When a composite key is present on the parent entity, you have to use the extra ``Column(Order = x)`` attributes on the primary keys of the parent  entity with order values matching the ones set up on the foreign key properties on the child entity, otherwise you run into the risk that they won't be matched properly.
+
+```c#
+[Table("Students")]
+public class StudentDbEntity
+{
+  [Key]
+  [Column(Order = 1]
+  public string FirstName { get; set; }
+
+  [Key]
+  [Column(Order = 2)]
+  public string LastName { get; set; }
+
+  public IEnumerable<BookDbEntity> Books { get; set; }
+}
+```
+```c#
+[Table("Books")]
+public class BookDbEntity
+{
+  [Key]
+  [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+  public Guid BookId { get; set; }
+
+  public string BookName { get; set; }
+
+  [ForeignKey(nameof(Student))]
+  [Column(Order = 1]
+  public string FirstName { get; set; }
+
+  [Key]
+  [Column(Order = 2)]
+  public string LastName { get; set; }
+
+  public StudentdbEntity Student { get; set; }
+}
+```
+
+<a name="registration-one-to-many-same-entity"/>
+
+### One-to-many relationships for entities with composite keys
+
+
+## Usage
 
 In order to use a JOIN statement and get the properties linked to the related entities populated, all you have to do is use the ``Include`` method in the statement options. You can do this when querying for entities on either end of a relationship.
 
-##### Select by primary key(s)
+
+#### Select by primary key(s)
 ```c#
 dbConnection.Get(
     new Workstation {WorkstationId = 10}, 
