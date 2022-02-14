@@ -1,7 +1,7 @@
 ## Table of Contents
 + [Code first](#codefirst)
 + [Semi-POCO using metdata classes](#metadata)
-+ [Fluent Registration](#fluentregistration)
++ [POCO using fluent Registration](#fluentregistration)
 + [Database first (limited to SQL Server)](#autot4)
 
 You have several options for registering your entities with the library, setting the table name and describing the properties mapped to db columns.
@@ -76,7 +76,7 @@ If you want to use other attributes, or change the default behavior, you can alw
 ***
 
 
-<a name="codefirst"/>
+<a name="metadata"/>
 
 ### Code first using external metadata classes (not available in .NET Standard 2.0)
 You can provide additional attributes for your entities in separate metadata classes using the ``MetadataType`` attribute. 
