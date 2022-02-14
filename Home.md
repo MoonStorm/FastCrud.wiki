@@ -175,6 +175,8 @@ As you've noticed in the previous examples, a number of options are immediately 
       * Specifies a LEFT OUTER JOIN to be used.
     * InnerJoin
       * Specifies an INNER JOIN.
+    * When
+      * Branches the join options builder based on a condition.
     * Referencing 
       * Optionally specifies the entity on the left side of the join. This can be used to provide more information necessary to locate the desired relationship registration, to override the relationship registration or to set up the relationship when no relationship has been set up through the mappings:
         * FromAlias
@@ -183,6 +185,12 @@ As you've noticed in the previous examples, a number of options are immediately 
           * The navigation property on the referencing entity.
         * ToProperty
           * The navigation property on the referenced entity.
+        * MapResults
+          * If set tot true (default), the unique referenced entities will be set on the navigation properties.
+        * When
+          * Branches the relationship options builder based on a condition.
+
+
 
 
 e.g.:
