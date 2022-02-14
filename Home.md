@@ -141,18 +141,49 @@ Async methods have an identical usage
 ## Options
 
 As you've noticed in the previous examples, a number of options are immediately available for tweaking the statement. Their availability varies by type of operation.
-* WithTimeout() 
+* WithTimeout
+  * Enforces a maximum time span on the current command.
   * The default timeout can be set instead via OrmConfiguration.DefaultSqlStatementOptions.
-* WithAlias() 
-  * It is recommended to always use aliases when the statement contains multiple entities.
-* AttachToTransaction()
-* WithEntityMappingOverride()
-* OrderBy()
-* Top&Skip()
+* AttachToTransaction
+  * Attaches the current command to an existing transaction.
+* WithEntityMappingOverride
+  * Overrides the entity mapping for the current statement. This is useful for [[Multiple mappings|Multiple mappings]].
+* OrderBy
+  * Adds a SQL condition to order the records.
+* Top&Skip
+  * Limits the records returned by the query.
   * Don't forget to use `OrderBy` when using any of these.
-* StreamResults()
-* Where()
-* WithParameters()
+* Where
+  * Filters the records returned by the query.
+* WithParameters
+  * Sets the parameters to be used by the statement.
+* When
+  * Branches the statement builder based on a condition.
+* WithAlias
+  * Assigns an alias to the main entity, so that it can be referenced in the SQL clauses. 
+  * It is recommended to always use aliases when the statement contains multiple entities.
+  * Check [[SQL statements and clauses|SQL statements and clauses]] for more information.
+* Join
+  * Includes a referenced entity into the query. More information on the JOINs can be found [[here|JOINs]]. The following join options can be passed:
+    * WithAlias
+      * Sets up an alias for the referenced entity to be used in a relationship.
+      * It is recommended to assign aliases to all the entities.
+    * MapResults
+      * If set tot true (default), the unique referenced entities will be set on the navigation properties.
+      * This flag can be overridden on an individual relationship (see below)
+    * LeftOuterJoin
+      * Specifies a LEFT OUTER JOIN to be used.
+    * InnerJoin
+      * Specifies an INNER JOIN.
+    * Referencing 
+      * Optionally specifies the entity on the left side of the join. This can be used to provide more information necessary to locate the desired relationship registration, to override the relationship registration or to set up the relationship when no relationship has been set up through the mappings:
+        * FromAlias
+          * Specifies the alias of the referencing entity. This should've been already set up with a call to WithAlias.
+        * FromProperty
+          * The navigation property on the referencing entity.
+        * ToProperty
+          * The navigation property on the referenced entity.
+
 
 e.g.:
 ```
