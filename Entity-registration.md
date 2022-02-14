@@ -138,7 +138,6 @@ Or, if you want the library to give you a hand:
 ```
 The default auto-mapping already contains the registrations for the simple typed properties. In many cases you won't even need to set up your entities at all. Don't forget that you can also override the [[default library conventions|Default library conventions]].
 
-<a name="commonscenarios"/>
 Here are a few examples for the most common scenarios.
 
 | Database Column       | Fluent Registration                                   |
@@ -150,6 +149,10 @@ Here are a few examples for the most common scenarios.
 | trigger on UPDATE     | RefreshOnUpdates(true)                                |
 | trigger on INSERT     | RefreshOnInserts(true)                                |
 | default value         | IncludeInInserts(false).RefreshOnInserts(true         |
+
+
+***
+
 
 <a name="autot4"/>
 
