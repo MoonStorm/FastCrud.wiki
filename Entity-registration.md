@@ -1,7 +1,7 @@
 ## Table of Contents
 + [Code first](#codefirst)
 + [Semi-POCO using metdata classes](#metadata)
-+ [POCO using fluent Registration](#fluentregistration)
++ [POCO using fluent registration](#fluentregistration)
 + [Database first (limited to SQL Server)](#autot4)
 
 You have several options for registering your entities with the library, setting the table name and describing the properties mapped to db columns.
