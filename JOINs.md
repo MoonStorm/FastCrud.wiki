@@ -137,7 +137,7 @@ public class BookDbEntity
 }
 ```
 
-### Referencing same entity
+### Referencing the same entity multiple times
 When we have to deal with multiple relationships to the same entity, we have to make use of the ``InverseProperty`` attribute on the navigation property denoting the collection of child entities pointing to the corresponding navigation property on the child entity. 
 
 ```c#
@@ -187,5 +187,42 @@ databaseConnection.Find<StudentDbEntity>(statement => statement
                                                      .FromProperty(student => student.ClassroomTeacher)
                                                      .ToProperty(teacher => teacher.ClassroomStudents)))
     .Where($"{nameof(Student.FirstName):of student} = {nameof(queryParams.FirstName):P}");
+```
+
+### One-to-one relationships
+In a one-to-one relationship, the child entity shares the same primary keys as the parent entity. We'll use the ``ForeignKey`` and the ``InverseProperty`` to properly map such a relationship.
+
+```c#
+[Table("Employees")]
+public class EmployeeDbEntity
+{
+  [Key]
+  [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+  public int EmployeeId { get; set; }
+  
+  public string FirstName { get; set; }
+  public string LastName { get; set; }
+
+  [InverseProperty(nameof(BadgeDbEntity.Employee))]
+  public BadgeDbEntity? Badge { get; set; }
+
+}
+```
+```c#
+[Table("Badges")]
+public class BadgeDbEntity
+{
+  [Key]
+  [ForeignKey(Employee)]
+  public int EmployeeId { get; set;}
+
+  public string AccessCode {get; set; }  
+
+  public EmployeeDbEntity? Employee { get; set; }
+}
+```
+The query will look normal in this case though.
+```C#
+databaseConnection.Find<EmployeeDbEntity>(options => options.Include<BadgeDbEntity>());
 ```
 
