@@ -184,6 +184,8 @@ dbConnection.Find<Person>(statement => statement.Where($"{firstNameQuery} AND {l
       * Specifies a LEFT OUTER JOIN to be used.
     * InnerJoin
       * Specifies an INNER JOIN.
+    * On
+      * When specified, you're manually targeting the JOIN ON clause for the current entity. By doing so you're forfeiting any relationships set up between the current entity and others. This can be used when no relationships were set up or a special ON clause needs to be set. When this is used and you still want to map the results onto some generic properties, you need to manually use the `Referencing` clause.
     * When
       * Branches the join options builder based on a condition.
     * Referencing 
@@ -198,7 +200,6 @@ dbConnection.Find<Person>(statement => statement.Where($"{firstNameQuery} AND {l
           * If set tot true (default), the unique referenced entities will be set on the navigation properties.
         * When
           * Branches the relationship options builder based on a condition.
-
 
 
 
