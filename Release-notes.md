@@ -88,6 +88,14 @@
 - Added the data annotation assembly as reference on installation.
 
 ## Dapper.FastCrud.ModelGenerator
+### 3.0
+- [Breaking change] Support for composite primary keys.
+- [Breaking change] Added support for self referenced entities.
+- [Breaking change] Added support for multiple references to the same target using the InverseProperty attribute.
+- [Breaking change] Better handling of columns representing reserved keywords in C#.
+- Support for new csproj style projects.
+- Fixed a problem preventing it from being used in VS2019 and later.
+
 ### 2.4.1
 - @ is now added to property names matching keywords or digits.
 
