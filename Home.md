@@ -200,13 +200,3 @@ dbConnection.Find<Person>(statement => statement.Where($"{firstNameQuery} AND {l
           * If set tot true (default), the unique referenced entities will be set on the navigation properties.
         * When
           * Branches the relationship options builder based on a condition.
-
-
-
-e.g.:
-```
-dbConnection.Insert(entityToInsert, statement =>statement    
-  .AttachToTransaction(dbTransaction)
-  .WithTimeout(TimeSpan.FromSeconds(10)));
-```
-
