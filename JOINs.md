@@ -220,7 +220,7 @@ public class TeacherDbEntity
   public IEnumerable<StudentDbEntity> ClassroomStudents {get; set; }
 }
 ```
-For fluent registration, you have pass the referenced properties when you register the parent-child relationships:
+For fluent registration, you have to pass the referenced properties when you register the parent-child relationships:
 ```c#
 OrmConfiguration.RegisterEntity<StudentDbEntity>()
     .SetTableName("Students")
