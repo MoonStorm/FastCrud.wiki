@@ -55,10 +55,9 @@ dbConnection.Count<Employee>(statement => statement
 
 ## Registration
 
-All the examples use the code first approach, since that is easy to visualize, however you can easily define the relationship at runtime using fluent registration.
-
 ### One-to-many relationships
 
+For attribute registration:
  - The child entity requires to have the ``ForeignKey`` attribute applied on the foreign key(s), pointing to the navigation property. 
  - The parent entity should have a property of type ``IEnumerable<TChildEntity>``.
 
@@ -95,6 +94,23 @@ public class EmployeeDbEntity
 ```
 
 The foreign key attribute marks the relationship between the two entities. It is also meant to point to the navigation property that will hold the instance of the related entity when ``FastCrud`` is instructed to do so.
+
+In case you're using fluent registration, add your relationships when setting up your entities:
+```c#
+OrmConfiguration.RegisterEntity<EmployeeDbEntity>()
+    .SetTableName("Employees")
+    ....
+    .SetChildParentRelationship<WorkstationDbEntity>(
+        employee => employee.Workstation,
+        employee => employee.WorkstationId);
+
+OrmConfiguration.RegisterEntity<WorkstationDbEntity>()
+    .SetTableName("Workstations")
+    ....
+    .SetParentChildrenRelationship<EmployeeDbEntity>(
+        workstation => workstation.Employees);
+
+```
 
 ### Composite keys
 
@@ -174,6 +190,30 @@ public class TeacherDbEntity
   public IEnumerable<StudentDbEntity> ClassroomStudents {get; set; }
 }
 ```
+For fluent registration, you have pass the referenced properties when you register the parent-child relationships:
+```c#
+OrmConfiguration.RegisterEntity<StudentDbEntity>()
+    .SetTableName("Students")
+    ....
+    .SetChildParentRelationship<TeacherDbEntity>(
+        student => student.OnlineTeacher,
+        student => student.OnlineTeacherId)
+    .SetChildParentRelationship<TeacherDbEntity>(
+        student => student.ClassroomTeacher,
+        student => student.ClassroomTeacherId);
+
+OrmConfiguration.RegisterEntity<TeacherDbEntity>()
+    .SetTableName("Teachers")
+    ....
+    .SetParentChildrenRelationship<StudentDbEntity>(
+        teacher => teacher.OnlineStudents,
+        student => student.OnlineTeacherId)
+    .SetParentChildrenRelationship<StudentDbEntity>(
+        teacher => teacher.ClassroomStudents,
+        student => student.ClassroomTeacherId);
+
+```
+
 In the query, we have to provide additional information in order to properly identify the relationship involved in the JOIN.
 ```C#
 databaseConnection.Find<StudentDbEntity>(statement => statement
