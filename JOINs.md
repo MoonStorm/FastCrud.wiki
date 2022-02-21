@@ -54,6 +54,34 @@ dbConnection.Count<Employee>(statement => statement
 ```
 In this case, when the COUNT is being used having entities in a JOIN, a DISTINCT clause is also being added, to ensure that the behavior matches the one of a regular select query, where the matched entities are being uniquely set up in the navigation properties.
 
+### Custom ON query
+If you don't have a relationship registered, or you need a completely custom ON clause for the JOIN, you can provide your own SQL:
+```c#
+databaseConnection.Find<EmployeeDbEntity>(options => options
+    .WithAlias("em")
+    .Include<WorkstationDbEntity>(join => join
+      .WithAlias("ws")                        
+      .On($"{nameof(EmployeeDbEntity.WorkstationId):of em} = {nameof(WorkstationDbEntity.WorkstationId):of ws}")
+      .MapResults(true)                                                                                                          
+      .Referencing<EmployeeDbEntity>(relationship => relationship
+          .FromAlias("em")
+          .FromProperty(employee => employee.Workstation)
+          .ToProperty(workstation => workstation.Employees))));
+```
+When using the ``On`` override, you're forfeiting any relationships you might have registered. 
+If you do wish to map the results onto some properties on the types present on either side of the relationship, you're gonna have to manually add them into the mix:
+```c#
+databaseConnection.Find<EmployeeDbEntity>(options => options
+    .WithAlias("em")
+    .Include<WorkstationDbEntity>(join => join
+      .WithAlias("ws")                        
+      .On($"{nameof(EmployeeDbEntity.WorkstationId):of em} = {nameof(WorkstationDbEntity.WorkstationId):of ws}")
+      .MapResults(true)                                                                                                          
+      .Referencing<EmployeeDbEntity>(relationship => relationship
+          .FromAlias("em")
+          .FromProperty(employee => employee.Workstation)
+          .ToProperty(workstation => workstation.Employees))));
+```
 
 ## Registration
 
@@ -266,33 +294,4 @@ public class BadgeDbEntity
 The query will look normal in this case though.
 ```C#
 databaseConnection.Find<EmployeeDbEntity>(options => options.Include<BadgeDbEntity>());
-```
-
-### Custom ON query
-If you don't have a relationship registered, or you need a completely custom ON clause for the JOIN, you can provide your own SQL:
-```c#
-databaseConnection.Find<EmployeeDbEntity>(options => options
-    .WithAlias("em")
-    .Include<WorkstationDbEntity>(join => join
-      .WithAlias("ws")                        
-      .On($"{nameof(EmployeeDbEntity.WorkstationId):of em} = {nameof(WorkstationDbEntity.WorkstationId):of ws}")
-      .MapResults(true)                                                                                                          
-      .Referencing<EmployeeDbEntity>(relationship => relationship
-          .FromAlias("em")
-          .FromProperty(employee => employee.Workstation)
-          .ToProperty(workstation => workstation.Employees))));
-```
-When using the ``On`` override, you're forfeiting any relationships you might have registered. 
-If you do wish to map the results onto some properties on the types present on either side of the relationship, you're gonna have to manually add them into the mix:
-```c#
-databaseConnection.Find<EmployeeDbEntity>(options => options
-    .WithAlias("em")
-    .Include<WorkstationDbEntity>(join => join
-      .WithAlias("ws")                        
-      .On($"{nameof(EmployeeDbEntity.WorkstationId):of em} = {nameof(WorkstationDbEntity.WorkstationId):of ws}")
-      .MapResults(true)                                                                                                          
-      .Referencing<EmployeeDbEntity>(relationship => relationship
-          .FromAlias("em")
-          .FromProperty(employee => employee.Workstation)
-          .ToProperty(workstation => workstation.Employees))));
 ```
