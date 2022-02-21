@@ -54,7 +54,7 @@ dbConnection.Count<Employee>(statement => statement
 ```
 In this case, when the COUNT is being used having entities in a JOIN, a DISTINCT clause is also being added, to ensure that the behavior matches the one of a regular select query, where the matched entities are being uniquely set up in the navigation properties.
 
-### Custom ON query
+### Custom JOIN ON clause
 If you don't have a relationship registered, or you need a completely custom ON clause for the JOIN, you can provide your own SQL:
 ```c#
 databaseConnection.Find<EmployeeDbEntity>(options => options
