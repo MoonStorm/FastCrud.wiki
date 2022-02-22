@@ -74,7 +74,7 @@ As a last resort, a number of "formattables" are also provided to be used anywhe
     - the "T" specifier for table or alias or
     - the "C" specifier for the single column name or
     - the "TC" specifier for a fully qualified SQL column, using either the alias if provided or the table name
-  - When used with any other formatter, it defaults to the raw column name associated with the provided property but the "C", "T" and "TC" specifiers, still work in this mode.
+  - When used with any other formatter, it defaults to the raw column name associated with the provided property but the "C", "T" and "TC" specifiers still work in this mode as well.
 
 
 
