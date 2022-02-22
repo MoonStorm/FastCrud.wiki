@@ -57,4 +57,25 @@ or
 Sql.Format<Person>($"{firstNameQuery} AND {lastNameQuery}");
 ```
 
+## SQL Formattables
+As a last resort, a number of "formattables" are also provided to be used anywhere, from the FastCrud's statement formatter, FastCrud's standalone formatter to any other formatter:
+- ``Sql.Parameter(parameterName)``
+  - When used with a FastCrud formatter, it defaults to the "P" specifier (e.g. @Param).
+  - When used with any other formatter, it defaults to the raw parameter name, but the "P" specifier is still available in this mode.
+- ``Sql.Identifier(identifierName)``
+  - When used with a FastCrud formatter, it defaults to the "I" specifier (e.g. [Identifier]).
+  - When used with any other formatter, it defaults to the raw identifier but the "I" specifier is still available in this mode.
+  - Do not use this method for table or column names.
+- ``Sql.Entity<TEntity>(optionalAlias)``
+  - When used with a FastCrud's formatter, it has no default but responds to the "T" specifier for table or alias.
+  - When used with any other formatter, it defaults to the raw alias (if provided) or the table name associated with the entity but the "T" specifier is still available in this mode as well.
+- ``Sql.Entity<TEntity>(entity => entity.prop, optionalAlias)``
+  - When used with a FastCrud's formatter, it has no default but responds to 
+    - the "T" specifier for table or alias or
+    - the "C" specifier for the single column name or
+    - the "TC" specifier for a fully qualified SQL column, using either the alias if provided or the table name
+  - When used with any other formatter, it defaults to the raw column name associated with the provided property but the "C", "T" and "TC" specifiers, still work in this mode.
+
+
+
 
