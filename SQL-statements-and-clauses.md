@@ -33,7 +33,7 @@ In the context of an entity type, the following formatter specifiers can be used
   - ``of <alias|entity>:TC`` or the shorthand ``of <alias|entity>`` a fully qualified column in the context of multiple entities
     - Argument type: string
     - Usage example: ``{nameof(Building.Name):of bldg}`` results in ``[bldg].[Name]`` where ``bldg`` is the alias of ``Building`` in the statement.
-    - This notation ensures that no clashes can occur between the entities present in a statement and is the recommended way of referencing columns. Always remember to alias all your entities in the statement with calls to ``statementOptions => statementOptions.WithAlias`` for the main entity and ``join=>join.ToAlias`` (don't forget ``join => join.FromAlias`` to match the referencing alias) for all the other entities participating in the statement. You can then reference these aliases in all the SQL clauses.
+    - This notation ensures that no clashes can occur between the entities present in a statement and is the recommended way of referencing columns. Always remember to alias all your entities in the statement with calls to ``statementOptions => statementOptions.WithAlias`` for the main entity and ``join=>join.WithAlias`` for all the other entities participating in the statement. You can then reference these aliases in all the SQL clauses.
   
 ## Standalone formatter
 The FastCrud formatter can be accessed on its own via ``Sql.Format<Entity>``:
