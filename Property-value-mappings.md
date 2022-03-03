@@ -1,6 +1,6 @@
 ``FastCrud`` uses value conversions between the .NET and the DB world as provided by ``Dapper``. To give you an example of what to expect from these conversions, take a look at [this chart](https://docs.microsoft.com/en-us/dotnet/framework/data/adonet/sql-server-data-type-mappings). Bear in mind though that this might not reflect accurately the default conversions used by ``Dapper``.
 
-We do recommend that you stick with the most common primitives when it comes to designing your database or setting up the types for the properties on your ``database entities``. These entities should be as basic as possible. They should be exposed by your ``data access layer``, and should be used by the ``business layer`` which is responsible for further manipulating them and transforming them into ``domain objects``.
+We do recommend that you stick with the most common primitives when it comes to designing your database or setting up the types for the properties on your ``database entities``. These entities should be as basic as possible. They should be exposed by your ``data access layer`` and should be used by the ``business layer`` which holds the logic responsible for transforming them further into ``domain objects``.
 
 Let's pick up an example. Let's assume that we have a ``Validity`` column in the database, of type ``bigint``, that represents a time span in milliseconds. The recommended way to set up our entity would be:
 ```c#
