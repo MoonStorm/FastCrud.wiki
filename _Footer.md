@@ -1,10 +1,11 @@
 ***
 For more information, please check the following sections:
+- [[Release notes|Release notes]]
+- [[Installation|Installation]]
 - [[Entity registration|Entity registration]]
+- [[JOINs|JOINs]]
 - [[SQL statements and clauses|SQL statements and clauses]]
 - [[Multiple entity mappings|Multiple entity mappings]]
+- [[Property value mappings|Property value mappings]]
 - [[Default library conventions|Default library conventions]]
-- [[Installation|Installation]]
-- [[JOINs|JOINs]]
-- [[Release notes|Release notes]]
 - [[Tests and benchmarks|Tests and benchmarks]]
