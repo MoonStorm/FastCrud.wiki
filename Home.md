@@ -178,7 +178,7 @@ dbConnection.Find<Person>(statement => statement.Where($"{firstNameQuery} AND {l
       * Sets up an alias for the referenced entity to be used in a relationship.
       * It is recommended to assign aliases to all the entities.
     * MapResults
-      * If set tot true (default), the unique referenced entities will be set on the navigation properties.
+      * If set to true (default), the unique referenced entities will be set on the navigation properties.
       * This flag can be overridden on an individual relationship (see below)
     * LeftOuterJoin
       * Specifies a LEFT OUTER JOIN to be used.
