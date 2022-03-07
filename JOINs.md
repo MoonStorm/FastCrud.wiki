@@ -1,4 +1,5 @@
-``FastCRUD`` supports JOINs in operations such as ``Get``, ``Find`` and ``Count``by following an opt-in approach. There is no restriction on the number of entities that you can use in a statement. 
+``FastCRUD`` supports JOINs in operations such as ``Get``, ``Find`` and ``Count`` by following an opt-in approach. There is no restriction on the number of entities that you can use in a statement. 
+Keep in mind that navigation properties are always excluded from ``Insert`` and ``Update`` operations. It is your responsibility to perform manual changes separately on the related entities.
 
 ## Usage
 In order to use a JOIN statement and get the properties linked to the related entities populated, use the ``Include`` method in the statement options. You can do this when querying for entities on either end of a relationship.
