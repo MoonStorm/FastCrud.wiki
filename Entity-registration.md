@@ -56,7 +56,7 @@ public partial class EmployeeDbEntity
 - The ``Key`` attribute is used to mark the properties that represent the primary key, and in this particular case, we're dealing with a composite key.
 ``Update``, ``Get``, ``Delete`` will always use the properties decorated with a ``Key`` attribute to identify the entity the operation is targeting. The library also makes the assumption that the primary keys are unique.
 - The ``Column`` attribute maps a property to a different db column name. It can also be used to specify an order number in case of a composite key, when the entity is referenced by other entities. In this case both the key properties and the foreign properties must specify the same order.
-- The ``ForeignKey`` attribute is used to set up a child-parent relationship between the ``EmployeeDbEntity`` and the ``WorkstationDbEntity``. More attributes. There are other attributes that help in defining relationship, but we're gonna talk more about them in the [[JOINs|JOINs]] section.
+- The ``ForeignKey`` attribute is used to set up a child-parent relationship between the ``EmployeeDbEntity`` and the ``WorkstationDbEntity``. There are other attributes that help in defining relationships, but we're gonna talk more about them in the [[JOINs|JOINs]] section.
 - ``NotMapped`` marks properties the library should ignore altogether.
 - There are a number of other attribute that control the inclusion or exclusion of the properties (and hence the corresponding columns) from various operations:  
 
