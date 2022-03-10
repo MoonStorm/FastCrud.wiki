@@ -84,6 +84,45 @@ databaseConnection.Find<EmployeeDbEntity>(options => options
           .ToProperty(workstation => workstation.Employees))));
 ```
 
+### Pagination
+In case of child-parent relationships, there is nothing special when it comes to constructing your query. Use FastCrud's ``.OrderBy``, ``.Skip`` and ``.Top`` as normal:
+```c#
+var searchParams = new {
+  FirstName: "John"
+}
+var records = dbConnection.FindAsync<Roles>(statement => statement
+    .WithAlias("r")
+    .Include<User>(join => join.InnerJoin().WithAlias("u"))
+    .Where($"{nameof(User.FirstName):of u} = {nameof(searchParams.FirstName):P}}")
+    .WithParameters(searchParams)
+    .OrderBy($"{nameof(user.LastName):of u})
+    .Skip(20)
+    .Top(10)
+);
+```
+
+Same can't be said about parent-children relationships. Some parent entities will come back duplicated because of their children. You might be thinking you're paginating the parents, but in fact you're paginating relationships (e.g. ``parent#1, child#1``, ``parent#1, child#2``, ``parent#2, child#3``, etc). FastCrud does help by grouping the rows by the parent entities and adding the children to the navigation properties, but your ``.Skip`` and ``.Top`` won't be accurate. The solution to this problem is to move all the pagination logic in a subquery:
+```c#
+var records = dbConnection.FindAsync<User>(x => x
+    .Include<Roles>(o => o.LeftOuterJoin())
+    .Where($@"{nameof(User.Id):TC} IN 
+      (
+          SELECT {nameof(User.UserId):C}
+		  FROM {nameof(User):T}
+		  WHERE {nameof(User.FirstName):C} = {nameof(myParamObject.FirstName):P}
+		  -- ORDER BY is required in case of paginations
+		  ORDER BY {nameof(User.LastName):C}
+		  -- the paging comes here
+		  OFFSET 10 ROWS          -- skip 10 rows
+		  FETCH NEXT 10 ROWS ONLY -- take 10 rows
+       )")
+    .WithParameters(myParamObject)
+    // repeat the OrderBy on the main entity here
+    .OrderBy($"nameof(User.LastName):TC")
+);
+```
+Don't forget that you can always access other tables and columns in the subquery by using [[{Sql.Entity<TOther>(other => other.Prop):format_specifier}|SQL statements and clauses]].
+
 ## Registration
 
 ### One-to-many relationships
