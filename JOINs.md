@@ -95,7 +95,7 @@ var records = dbConnection.FindAsync<Roles>(statement => statement
     .Include<User>(join => join.InnerJoin().WithAlias("u"))
     .Where($"{nameof(User.FirstName):of u} = {nameof(searchParams.FirstName):P}}")
     .WithParameters(searchParams)
-    .OrderBy($"{nameof(user.LastName):of u})
+    .OrderBy($"{nameof(user.LastName):of u}")
     .Skip(20)
     .Top(10)
 );
