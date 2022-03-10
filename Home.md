@@ -148,7 +148,7 @@ As you've noticed in the previous examples, a number of options are immediately 
 * AttachToTransaction
   * Attaches the current command to an existing transaction.
 * WithEntityMappingOverride
-  * Overrides the entity mapping for the current statement. This is useful for [[Multiple mappings|Multiple mappings]].
+  * Overrides the entity mapping for the current statement. This is useful for [[Multiple entity mappings|Multiple entity mappings]].
 * OrderBy
   * Adds a SQL condition to order the records.
 * Top&Skip
