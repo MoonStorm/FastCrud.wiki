@@ -11,7 +11,7 @@ You can also use a library such as [Humanizer](https://www.nuget.org/packages/Hu
 The schema name is extracted from the ``Schema`` property of the ``Table`` attribute. If you wish to change this behavior, override the ``GetSchemaName`` method and return the non-delimited schema for your table(s).
 
 ### Property discovery
-By default, the library will look for all the read-write properties of your entity having a simple type. You can extend this set by overriding ``IsSimpleSqlType``. Another alternative would be to change the way db bound properties are being discovered by overriding ``GetEntityProperties``.
+By default, the library will look for all the public read-write properties that are not decorated with the ``NotMappedAttribute`` and are either of a "simple" type or are decorated with the ``ColumnAttribute``, ``DatabaseGeneratedAttribute`` or the ``DatabaseGeneratedDefaultValueAttribute`` attribute. You can extend the list of "simple" types by overriding ``IsSimpleSqlType``. Another alternative would be to change the way db bound properties are being discovered by overriding ``GetEntityProperties``.
 
 ### Property mappings
 The ``System.ComponentModel``namespace exposes a good set of attributes, which are being used by the library to set up the property mappings. If no ORM specific attributes were found on the entity or on any of the properties, a property named ``Id``, if found, will be set as a database generated, primary key. 
