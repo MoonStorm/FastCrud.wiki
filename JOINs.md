@@ -117,7 +117,7 @@ var records = dbConnection.FindAsync<User>(x => x
 		  FETCH NEXT 10 ROWS ONLY -- take 10 rows
        )")
     .WithParameters(myParamObject)
-    // repeat the OrderBy on the main entity here
+    // repeat the OrderBy to be consistent with the paginated records
     .OrderBy($"nameof(User.LastName):TC")
 );
 ```
