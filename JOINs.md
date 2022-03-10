@@ -121,7 +121,7 @@ var records = dbConnection.FindAsync<User>(x => x
     .OrderBy($"nameof(User.LastName):TC")
 );
 ```
-Don't forget that you can always access other tables and columns in the subquery by using [[{Sql.Entity<TOther>(other => other.Prop):format_specifier}|SQL statements and clauses]].
+Don't forget that you can always access other tables and columns in the subquery by using ``{Sql.Entity<TOther>(other => other.Prop):format_specifier}`` as described [[here|SQL statements and clauses]].
 
 ## Registration
 
