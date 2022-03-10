@@ -76,6 +76,21 @@ As a last resort, a number of "formattables" are also provided to be used anywhe
     - the "TC" specifier for a fully qualified SQL column, using either the alias if provided or the table name
   - When used with any other formatter, it defaults to the raw column name associated with the provided property but the "C", "T" and "TC" specifiers still work in this mode as well.
 
+These formattables can be used either inside FactCrud (in subqueries for example), or even outside FastCrud to create your own custom standalone queries that can be used with whatever library you want to access your data source with. 
+
+In a standalone query, outside of FastCrud's contexts, you obviously can't reference an alias that you've defined somewhere in the statement:
+```c#
+var standaloneQuery = FormattableString.Invariant($@"... WHERE {Sql.Entity<User>(user => user.Id):TC} IN 
+  (
+    SELECT {Sql.Entity<User>(user => user.Id, "u"):TC}
+    FROM {Sql.Entity<User>():T} AS {Sql.Identifier("u")}
+    JOIN {Sql.Entity<Role>():T} AS {Sql.Identifier("r")} 
+       ON {Sql.Entity<User>(user => user.Id, "u"):TC} = {Sql.Entity<Role>(role => role.UserId, "r"):TC}
+    WHERE {Sql.Entity<Role>(role=>role.RoleId, "r"):TC} = {Sql.Parameter(nameof(params.RoleId)}
+  )
+");
+```
+Indeed the code becomes more verbose and harder to read in this scenario, however you're still benefiting from the table and column mapping, and a tiny bit from the database conventions.
 
 
 
