@@ -78,7 +78,7 @@ As a last resort, a number of "formattables" are also provided to be used anywhe
 
 These formattables can be used either inside FactCrud (in subqueries for example), or even outside FastCrud to create your own custom standalone queries that can be used with whatever library you want to access your data source with. 
 
-In a standalone query, outside of FastCrud's contexts, you obviously can't reference an alias that you've defined somewhere in the statement:
+In a standalone query, outside of FastCrud's contexts, you obviously can't reference an alias that you've defined somewhere in the statement with the ``of alias`` specifier, however the other ones are still available to you:
 ```c#
 var standaloneQuery = FormattableString.Invariant($@"... WHERE {Sql.Entity<User>(user => user.Id):TC} IN 
   (
