@@ -1,10 +1,14 @@
 <a name="usage"/>
 
 ## Usage
+First, get your entities [[registered with FastCrud|Entity Registration]]. 
+Second, configure your dialect:
 ```c#
 using Dapper.FastCrud
 OrmConfiguration.DefaultDialect = SqlDialect.MsSql|MySql|SqLite|PostgreSql
 ```
+Then, start using it. 
+Here are a few examples to get you started:
 
 <a name="inserting"/>
 
