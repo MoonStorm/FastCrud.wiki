@@ -1,4 +1,9 @@
 ## Dapper.FastCrud
+### 3.1
+- Added support for SQL Anywhere
+- Added support for 'rowversion' type columns for the SQL Server dialect.
+- Dependencies, tests and benchmarks updated.
+
 ### 3.0:
 - Added support for .NET Standard 2.1
 - Extended support for the MetadataType attribute in .NET Standard 2.1
