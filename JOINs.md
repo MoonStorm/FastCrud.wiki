@@ -157,7 +157,7 @@ public class EmployeeDbEntity
   public string FirstName { get; set; }
   public DateTime BirthDate { get; set; }
 
-  [ForeignKey(nameof(Workstation)] 
+  [ForeignKey(nameof(Workstation))] 
   public long? WorkstationId { get; set; }
   public WorkstationDbEntity? Workstation { get; set; }
 }
