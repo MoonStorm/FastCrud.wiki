@@ -57,11 +57,12 @@ public partial class EmployeeDbEntity
 - The ``Column`` attribute maps a property to a different db column name. It can also be used to specify an order number in case of a composite key, when the entity is referenced by other entities. In this case both the key properties and the foreign properties must specify the same order.
 - The ``ForeignKey`` attribute is used to set up a child-parent relationship between the ``EmployeeDbEntity`` and the ``WorkstationDbEntity``. Notice how it targets a property on the **current** entity. FastCrud uses this information to figure out what foreign entity to target. More on this in the [[JOINs|JOINs]] section.
 - ``NotMapped`` marks properties the library should ignore altogether.
-- There are a number of other attribute that control the inclusion or exclusion of the properties (and hence the corresponding columns) from various operations:  
+- These are all the attributes that control the inclusion or exclusion of properties from various operations:  
 
 |                                                     | INSERT  | Post-INSERT | UPDATE  | Post-UPDATE  |
 |-----------------------------------------------------|---------|-------------|---------|--------------|
 | regular mapped property                             | used    | ignored     | used    | ignored      |
+| NotMapped                                           | ignored | ignored     | ignored | ignored      |
 | DatabaseGenerated (DatabaseGeneratedOption.Identity)| ignored | updated     | ignored | ignored      |
 | DatabaseGenerated (DatabaseGeneratedOption.Computed)| ignored | updated     | ignored | updated      |
 | DatabaseGeneratedDefaultValue                       | ignored | updated     | used    | ignored      |
