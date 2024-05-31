@@ -1,4 +1,10 @@
 ## Dapper.FastCrud
+### 3.2
+- Added support for ``DateOnly`` and ``TimeOnly`` data types, introduced in .NET6, 
+however provider support isn't all that great across database flavors. 
+Please check this [discussion thread](https://github.com/MoonStorm/FastCrud/discussions/196) for more info.
+- Dependencies, tests and benchmarks updated.
+
 ### 3.1
 - Added support for SQL Anywhere
 - Added support for 'rowversion' type columns for the SQL Server dialect.
