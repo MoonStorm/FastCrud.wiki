@@ -35,6 +35,27 @@ In the context of an entity type, the following formatter specifiers can be used
     - Usage example: ``{nameof(Building.Name):of bldg}`` results in ``[bldg].[Name]`` where ``bldg`` is the alias of ``Building`` in the statement.
     - This notation ensures that no clashes can occur between the entities present in a statement and is the recommended way of referencing columns. Always remember to alias all your entities in the statement with calls to ``statementOptions => statementOptions.WithAlias`` for the main entity and ``join=>join.WithAlias`` for all the other entities participating in the statement. You can then reference these aliases in all the SQL clauses.
   
+```c#
+var queryParams = new {
+  EmployeeFirstName = "Jane",
+  EmplopyeeLastName = "Doe",
+  WorkstationMinInventoryIndex = 5
+}
+
+dbConnection.Find<Workstation>(statement => statement  
+      .WithAlias("ws")
+      .Include<Employee>(join => join.InnerJoin().WithAlias("em")
+      .Where($@"
+             {nameof(Employee.FirstName):of em} = {nameof(queryParams.EmployeeFirstName):P}
+             AND {nameof(Employee.LastName):of em} = {nameof(queryParams.EmployeeLastName):P}
+             AND {nameof(Workstation.InventoryIndex):of ws} = {nameof(queryParams.WorkstationMinInventoryIndex):P}
+       ")
+       .WithParameters(queryParams)
+       .OrderBy($"{nameof(Employee.LastName):of em}"));
+```
+
+
+
 ## Standalone formatter
 The FastCrud formatter can be accessed on its own via ``Sql.Format<Entity>``:
 
@@ -56,6 +77,8 @@ dbConnection.Find<Person>(statement => statement.Where($"{firstNameQuery} AND {l
 or
 Sql.Format<Person>($"{firstNameQuery} AND {lastNameQuery}");
 ```
+
+
 
 ## SQL Standalone Formattables
 As a last resort, a number of standalone "formattables" are also provided. 
