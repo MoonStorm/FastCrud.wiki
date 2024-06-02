@@ -57,7 +57,7 @@ dbConnection.Find<Workstation>(statement => statement
 
 
 ## Standalone formatter
-The FastCrud formatter can be accessed on its own via ``Sql.Format<Entity>``:
+In more advanced scenarios, we will need a bit more control over the SQL that gets produced. To help us out, we can work with the **FastCrud Formatter** that can be accessed via ``Sql.Format<Entity>``:
 
 ```c#
 var rawSqlQuery = Sql.Format<Person>(
@@ -65,7 +65,9 @@ var rawSqlQuery = Sql.Format<Person>(
             FROM {nameof(Person):T}
             WHERE {nameof(Person.LastName):C} = {nameof(params.lastNameSearchParam):P}");
 ```
-Through the generic argument ``Person`` in the example above, we have set up the context of the main entity to ``Person``, allowing for the ``C`` specifiers to resolve correctly. There is no need to use delimiters and you can stop worrying about mismatched table or column names. 
+Through the generic argument ``Person`` in the example above, we have set up the context of the main entity, allowing for the relative column specifier ``C`` to resolve correctly. 
+
+There is no need to use delimiters and you can stop worrying about mismatched table or column names. 
 
 When it comes to formattable strings (the ones generated via ``$""``), always keep in mind that they only stay in that form if directly assigned to the ``FormattableString`` type. They have to be passed in this form to the FastCrud's formatter, however nothing is stopping us from combining them, may that be for a very complex WHERE clause or a subquery. 
 ```c#
