@@ -9,4 +9,4 @@ For more information, please check the following sections:
 - [[07. Multiple entity mappings|07. Multiple entity mappings]]
 - [[08. SQL formatter and format specifiers|08. SQL formatter and format specifiers]]
 - [[09. Tests and benchmarks|09. Tests and benchmarks]]
-- [[10. Release notes](https://github.com/MoonStorm/FastCrud/wiki/10.-Release-notes)
+- [[10. Release notes|10. Release notes]]
