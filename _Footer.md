@@ -1,5 +1,6 @@
 ***
 For more information, please check the following sections:
+- [[01. Home|01. Home]]
 - [[Release notes|Release notes]]
 - [[Installation|Installation]]
 - [[Entity registration|Entity registration]]
