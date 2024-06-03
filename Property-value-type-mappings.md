@@ -29,7 +29,7 @@ But let's say we insist on making our life difficult and have a ``TimeSpan`` pro
 ```
 If we used the entity in this way, we're already in trouble. ``Dapper`` by default is mapping the ``TimeSpan`` type to the Db type ``time``, while our column is of type ``bigint``. Now at this point you might be tempted to change the schema of your table and set up the ``Validity`` column to be of type ``time``, however keep in mind that ``time`` has a maximum value of 23:59:59.9999999, so you can easily get an ``OverflowException``, as ``TimeSpan`` has a much greater range. 
 
-So what can we do to properly map a ``TimeSpan`` value to a ``bigint`` data type? Well, we're gonna have to remove the default ``Dapper`` type mapping  and provide our own:
+So what can we do to map a ``TimeSpan`` value to a ``bigint`` data type IF we've decided that this convention should be used EVERYWHERE in our DAL? Well, we're gonna have to remove the default ``Dapper`` type mapping  and provide our own:
 ```c#
 Dapper.SqlMapper.RemoveTypeMap(typeof(TimeSpan));
 Dapper.SqlMapper.AddTypeHandler(new TimeSpanHandler());
@@ -59,7 +59,8 @@ public class TimeSpanHandler: SqlMapper.TypeHandler<TimeSpan>
 ```
 
 ## DateOnly and TimeOnly
-Dapper seems to be going back and forth with the support for these two "new" .NET 6 types. And so have several DB providers. 
+Another good use of a type handler is when Dapper is going back and forth with the support for these two "new" .NET 6 types. And who can blame it when the DB providers are playing the same game.
+
 We've added tests on our side and so far it seems the most stable support across the board can be obtained by following these steps.
 
 Add the following two type handlers to your project:
