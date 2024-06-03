@@ -157,6 +157,11 @@ Here are a few examples for the most common scenarios.
 <a name="autot4"/>
 
 ### Database first approach via a T4 template from a database schema (limited to LocalDb and SQL Server)
+_UPDATE: It is currently impossible to run the T4 generator under Rider (see https://youtrack.jetbrains.com/issue/RIDER-112510)._
+_Visual Studio 2022 seems to be running fine for the time being, however the support for T4 templates is dwindling in there as well._
+_It's very difficult to maintain the model generator in the current form, reason why we might be looking at dropping this feature soon._
+_We recommend switching to a code-first approach, the cleaner and most intuitive way to describe your entities out of all the methods we support._
+
 Entity generation can be performed by installing the NuGet package ``Dapper.FastCrud.ModelGenerator`` and by creating  your own (``*Config.tt``) files that use the generic template provided in this package. Use the sample config template for inspiration. Do not modify the ``GenericModelGenerator.tt`` as that will prevent future upgrades via NuGet. For this approach, you'll need a LocalDb or an MsSql server that contains the schema. 
 By default the script looks into the ``app.config`` file for a connection string, but we would strongly advise creating a separate ``.config`` file and adjusting your ``*Config.tt`` accordingly. 
 
