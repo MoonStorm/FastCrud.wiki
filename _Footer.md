@@ -7,7 +7,7 @@ For more information, please check the following sections:
 - [[JOINs|JOINs]]
 - [[Default library conventions|Default library conventions]]
 - [[Multiple entity mappings|Multiple entity mappings]]
-- [[Property value type mappings|Property value type mappings]]
+- [[Property value mappings|Property value mappings]]
   - [DateOnly and TimeOnly](https://github.com/MoonStorm/FastCrud/wiki/Property-value-type-mappings#dateonly-and-timeonly)
 - [[Tests and benchmarks|Tests and benchmarks]]
 - Release notes
