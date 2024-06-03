@@ -1,3 +1,4 @@
 - [[Home|Home]]
 - [[Installation|Installation]]
 - [[Entity registration|Entity registration]]
+- [[SQL formatter and format specifiers|SQL formatter and format specifiers]]
