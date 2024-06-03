@@ -1,4 +1,14 @@
+***
+For more information, please check the following sections:
 - [[Home|Home]]
 - [[Installation|Installation]]
 - [[Entity registration|Entity registration]]
 - [[SQL formatter and format specifiers|SQL formatter and format specifiers]]
+- [[JOINs|JOINs]]
+- [[Default library conventions|Default library conventions]]
+- [[Multiple entity mappings|Multiple entity mappings]]
+- [[Property value type mappings|Property value type mappings]]
+- [[Tests and benchmarks|Tests and benchmarks]]
+- Release notes
+  - [[Dapper.FastCrud|Release notes - Dapper.FastCrud]]
+  - [[Dapper.FastCrud.ModelGenerator|Release notes - Dapper.FastCrud.ModelGenerator]]
