@@ -10,5 +10,5 @@ For more information, please check the following sections:
 - [[Property value type mappings|Property value type mappings]]
 - [[Tests and benchmarks|Tests and benchmarks]]
 - Release notes
-  - [[Dapper.FastCrud|Release notes - Dapper.FastCrud]]
-  - [[Dapper.FastCrud.ModelGenerator|Release notes - Dapper.FastCrud.ModelGenerator]]
+  - [[Dapper.FastCrud|Release notes for Dapper.FastCrud]]
+  - [[Dapper.FastCrud.ModelGenerator|Release notes for Dapper.FastCrud.ModelGenerator]]
