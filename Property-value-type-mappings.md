@@ -62,7 +62,7 @@ public class TimeSpanHandler: SqlMapper.TypeHandler<TimeSpan>
 Dapper seems to be going back and forth with the support for these two "new" .NET 6 types. And so have several DB providers. 
 We've added tests on our side and so far it seems the most stable support across the board can be obtained by following these steps.
 
-Add the following two type handlers in your project:
+Add the following two type handlers to your project:
 - [DateOnlyTypeHandler](https://github.com/MoonStorm/FastCrud/blob/master/Dapper.FastCrud.Tests/Common/DateOnlyTypeHandler.cs)
 - [TimeOnlyTypeHandler](https://github.com/MoonStorm/FastCrud/blob/master/Dapper.FastCrud.Tests/Common/TimeOnlyTypeHandler.cs)
 
