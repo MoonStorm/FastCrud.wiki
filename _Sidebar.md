@@ -1,5 +1,3 @@
-***
-For more information, please check the following sections:
 - [[Home|Home]]
 - [[Installation|Installation]]
 - [[Entity registration|Entity registration]]
