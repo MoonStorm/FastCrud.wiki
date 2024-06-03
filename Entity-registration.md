@@ -55,7 +55,7 @@ public partial class EmployeeDbEntity
 - The ``Key`` attribute is used to mark the properties that represent the primary key, and in this particular case, we're dealing with a composite key.
 ``Update``, ``Get``, ``Delete`` will always use the properties decorated with a ``Key`` attribute to identify the entity the operation is targeting. The library also makes the assumption that the primary keys are unique.
 - The ``Column`` attribute maps a property to a different db column name. It can also be used to specify an order number in case of a composite key, when the entity is referenced by other entities. In this case both the key properties and the foreign properties must specify the same order.
-- The ``ForeignKey`` attribute is used to set up a child-parent relationship between the ``EmployeeDbEntity`` and the ``WorkstationDbEntity``. Notice how it targets a property on the **current** entity. FastCrud uses this information to figure out what foreign entity to target. More on this in the [[JOINs|05. JOINs]] section.
+- The ``ForeignKey`` attribute is used to set up a child-parent relationship between the ``EmployeeDbEntity`` and the ``WorkstationDbEntity``. Notice how it targets a property on the **current** entity. FastCrud uses this information to figure out what foreign entity to target. More on this in the [[JOINs|JOINs]] section.
 - ``NotMapped`` marks properties the library should ignore altogether.
 - These are all the attributes that control the inclusion or exclusion of properties from various operations:  
 
@@ -70,7 +70,7 @@ public partial class EmployeeDbEntity
 All the attributes are classic data model annotations, however ``DatabaseGeneratedDefaultValue`` attribute was introduced by FastCrud, to allow for columns to be ignored if they're being set by default by the database. It is our recommendation though that the non-identity type default values coming from the database to be ignored, and have these values set directly on the entities prior to their insertion. 
 If you still insist on using this attribute and you're using our T4 template, set ``IgnoreColumnDefaultValues`` to false in your template configuration and re-generate your entities. Just for this scenario you'll need the ``Dapper.FastCrud`` installed as well as a NuGet package in the project that contains the template (for referencing the custom attribute). We'll talk about the T4 template later.
 
-If you want to use other attributes, or change the default behavior, you can always override the [[default library conventions|03. Default library conventions]] used by the library. 
+If you want to use other attributes, or change the default behavior, you can always override the [[default library conventions|Default library conventions]] used by the library. 
 
 
 ***
@@ -136,7 +136,7 @@ Or, if you want the library to give you a hand:
         .SetProperty(building => building.BuildingId,
              prop => prop.SetPrimaryKey().SetDatabaseGenerated(DatabaseGeneratedOption.Identity));
 ```
-The default auto-mapping already contains the registrations for the simple typed properties. In many cases you won't even need to set up your entities at all. Don't forget that you can also override the [[default library conventions|03. Default library conventions]].
+The default auto-mapping already contains the registrations for the simple typed properties. In many cases you won't even need to set up your entities at all. Don't forget that you can also override the [[default library conventions|Default library conventions]].
 
 Here are a few examples for the most common scenarios.
 
