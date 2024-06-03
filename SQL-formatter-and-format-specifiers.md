@@ -182,7 +182,7 @@ var manualQuery = FormattableString.Invariant($@"
 ");
 
 ```
-When running under the standard .NET formatter, the formattables will completely ignore the database conventions and will give you access to the resolved names of tables and columns, but will completely ignore the database conventions. However, notice that even under the standard formatter, you can bring back the full functionality of a formattable by using the specifiers (see the output of `{Sql.Entity<EmployeeDbEntity>():T}` below).
+When running under the standard .NET formatter, the formattables will still give you access to the resolved names of tables and columns, but will completely ignore the database conventions. However, notice that even under the standard formatter, you can bring back the full functionality of a formattable by using the FastCrud format specifiers (see the output of `{Sql.Entity<EmployeeDbEntity>():T}` below).
 ```sql
 SELECT
 	em.HiringDate,
