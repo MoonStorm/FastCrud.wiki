@@ -5,7 +5,7 @@
 - Several problems involving schemas were fixed 
 (e.g. identical table names in separate schemas, relationships, general metadata extraction).
 - Parent entity properties are now generated as nullable.
-- Added support for ``TimeOnly`` and ``DateOnly``.
+- Added support for ``TimeOnly`` and ``DateOnly`` (compatible only with projects targeting .NET6 and above).
 - Added warning suppressions for non-nullable properties.
 - Customizable entity class modifiers.
 - Customizable entity property modifiers.
