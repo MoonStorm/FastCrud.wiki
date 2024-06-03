@@ -1,5 +1,11 @@
 ## Dapper.FastCrud.ModelGenerator
 
+Known Issues:
+- It is currently impossible to run the T4 generator under Rider (see https://youtrack.jetbrains.com/issue/RIDER-112510). 
+Visual Studio 2022 seems to be running fine, however the support for T4 templates is dwindling in there as well.  
+It's close to impossible to debug issues in the generator and we might be looking soon at dropping this feature.
+We recommend switching to a code-first approach.
+
 ### 3.3
 - An opt-in flag was added for generating schema decorated entities.
 - Several problems involving schemas were fixed 
