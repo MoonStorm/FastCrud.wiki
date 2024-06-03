@@ -61,7 +61,7 @@ public class TimeSpanHandler: SqlMapper.TypeHandler<TimeSpan>
 ## DateOnly and TimeOnly
 Another good use of a type handler is when Dapper is going back and forth with the support for these two "new" .NET 6 types. And who can blame it when the DB providers are not playing ball.
 
-We've added tests on our side and so far it seems that the most reliable support for these two types across the board can be obtained by following these steps.
+We've added tests on our side and so far it seems that the most reliable support for these two types across the board can be achieved by following these steps.
 
 Add the following two type handlers to your project:
 - [DateOnlyTypeHandler](https://github.com/MoonStorm/FastCrud/blob/master/Dapper.FastCrud.Tests/Common/DateOnlyTypeHandler.cs)
