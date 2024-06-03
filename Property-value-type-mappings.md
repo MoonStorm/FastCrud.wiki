@@ -57,3 +57,26 @@ public class TimeSpanHandler: SqlMapper.TypeHandler<TimeSpan>
         }
 }
 ```
+
+## DateOnly and TimeOnly
+Dapper seems to be going back and forth with the support for these two "new" .NET 6 types. And so have several DB providers. 
+We've added tests on our side and so far it seems the most stable support across the board can be obtained by following these steps.
+
+Add the following two type handlers in your project:
+- [DateOnlyTypeHandler](https://github.com/MoonStorm/FastCrud/blob/master/Dapper.FastCrud.Tests/Common/DateOnlyTypeHandler.cs)
+- [TimeOnlyTypeHandler](https://github.com/MoonStorm/FastCrud/blob/master/Dapper.FastCrud.Tests/Common/TimeOnlyTypeHandler.cs)
+
+Add the following lines at the start of your app:
+```c#
+  SqlMapper.RemoveTypeMap(typeof(DateOnly));
+  SqlMapper.AddTypeHandler(new DateOnlyTypeHandler());
+  
+  SqlMapper.RemoveTypeMap(typeof(DateOnly?));
+  SqlMapper.AddTypeHandler(new NullableDateOnlyTypeHandler());
+  
+  SqlMapper.RemoveTypeMap(typeof(TimeOnly));
+  SqlMapper.AddTypeHandler(new TimeOnlyTypeHandler());
+  
+  SqlMapper.RemoveTypeMap(typeof(TimeOnly?));
+  SqlMapper.AddTypeHandler(new NullableTimeOnlyTypeHandler());
+```
