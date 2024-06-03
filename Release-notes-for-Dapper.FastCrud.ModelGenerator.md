@@ -2,9 +2,9 @@
 
 Known Issues:
 - It is currently impossible to run the T4 generator under Rider (see https://youtrack.jetbrains.com/issue/RIDER-112510). 
-Visual Studio 2022 seems to be running fine, however the support for T4 templates is dwindling in there as well.  
-It's close to impossible to debug issues in the generator and we might be looking soon at dropping this feature.
-We recommend switching to a code-first approach.
+Visual Studio 2022 seems to be running fine for the time being, however the support for T4 templates is dwindling in there as well.  
+It's very difficult to maintain the generator in the current form, reason why we might be looking at dropping this feature soon.
+We recommend switching to a code-first approach, the cleaner and most intuitive way to describe your entities out of all the methods we support.
 
 ### 3.3
 - An opt-in flag was added for generating schema decorated entities.
