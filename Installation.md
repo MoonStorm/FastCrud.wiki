@@ -1,0 +1,3 @@
+The [main NuGet package](https://www.nuget.org/packages/Dapper.FastCrud/) contains DLLs targeting different .NET versions and one of them will be referenced based on the target framework in your project.
+    
+The T4 template, included in a [separate NuGet package](https://www.nuget.org/packages/Dapper.FastCrud.ModelGenerator/), can be used to automatically generate the entities from a ``LocalDb`` or ``SQL Server`` database. More details can be found in the [[entity registration|Entity registration]] section of this wiki.
