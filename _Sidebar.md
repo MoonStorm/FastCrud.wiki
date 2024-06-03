@@ -1,2 +1,3 @@
 - [[Home|Home]]
 - [[Installation|Installation]]
+- [[Entity registration|Entity registration]]
