@@ -45,7 +45,7 @@ dbConnection.Find<Entity>(statement => statement
             .OrderBy($"{nameof(Entity.LastName):C} DESC")  
             .Skip(10)  
             .Top(20)  
-            .WithParameters(selectparams);
+            .WithParameters(selectParams);
 ```
 **:C** and **:P** used here are string formatter specifiers. Please refer to [[SQL formatter and format specifiers|SQL formatter and format specifiers]] for all the available formatter specifiers.
 
